@@ -165,9 +165,6 @@ const COMPETITIONS = [
     'Singing: Trio',
     'Preaching',
     'Song Composition',
-    'Music Video',
     'Bible Quiz',
     'Memory Verse',
-    'Choir',
-    'Drama',
 ];
