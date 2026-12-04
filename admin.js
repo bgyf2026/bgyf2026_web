@@ -407,11 +407,38 @@ function renderTable() {
             payBox.append(u);
         }
         tr.append(tdPay);
+        const del = el('button', 'linkbtn del-btn', 'Delete');
+        del.type = 'button';
+        del.title = `Delete ${r.full_name}`;
+        del.addEventListener('click', () => deleteRegistrant(r, del));
         const td = el('td');
-        td.append(btn);
+        const acts = el('div', 'row-acts');
+        acts.append(btn, del);
+        td.append(acts);
         tr.append(td);
         body.append(tr);
     });
+}
+
+// ---------- delete a registrant ----------
+async function deleteRegistrant(r, btn) {
+    const paid = r.payment === 'Verified' ? '\n\nThey have a VERIFIED payment. Their payment record stays in the Payments tab; refund them separately if needed.'
+        : r.payment === 'Pending' ? '\n\nThey have a GCash payment waiting for verification. It stays in the Payments tab with a note.' : '';
+    if (!confirm(`Delete ${r.full_name} (${r.reg_code}, ${r.local_church})?\n\nThis removes them from the Sheet and moves their ID photo to Drive's trash. They will no longer be able to log in. This cannot be undone here.${paid}`)) return;
+    btn.disabled = true;
+    btn.textContent = 'Deleting…';
+    try {
+        const out = await api({ op: 'delete', reg_code: r.reg_code });
+        if (!out.ok) throw new Error(out.error || 'failed');
+        DATA = Object.assign(DATA, out);
+        photoCache.delete(r.reg_code);
+        render();
+        $('cash-status').textContent = `${out.deleted.full_name} (${out.deleted.reg_code}) was deleted.`;
+    } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Delete';
+        $('cash-status').textContent = err.message && err.message !== 'failed' ? err.message : 'Could not delete. Check your internet connection and try again.';
+    }
 }
 
 // ---------- cash paid over the counter ----------

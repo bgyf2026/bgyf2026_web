@@ -258,3 +258,9 @@ td:last-child { text-align: right; }
 .bar-row.otc .bar-fill { background: #e08a3c; }
 @media (max-width: 760px) { .cash-bar { grid-template-columns: 1fr; } }
 .pill.nofee { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-weight: 600; }
+
+/* ---------- Row actions: Badge and Delete ---------- */
+.row-acts { display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+td .linkbtn.del-btn { color: var(--bad); font-weight: 600; }
+td .linkbtn.del-btn:hover { text-decoration: underline; }
+td .linkbtn.del-btn:disabled { color: var(--muted); cursor: wait; }
