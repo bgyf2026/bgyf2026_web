@@ -169,4 +169,5 @@ const COMPETITIONS = [
     'Bible Quiz',
     'Memory Verse',
     'Choir',
+    'Drama',
 ];
