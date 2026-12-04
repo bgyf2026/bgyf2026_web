@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <main class="card">
@@ -61,11 +61,8 @@
                     <select id="comp-who"></select>
                 </label>
                 <p class="hint left" id="comp-intro"></p>
-                <ul class="comp-chips" id="comp-current"></ul>
-                <div class="comp-add-row">
-                    <select id="comp-new" aria-label="Competition to join"></select>
-                    <button class="btn" type="button" id="comp-add">Join</button>
-                </div>
+                <div class="comp-checks" id="comp-mine" role="group" aria-labelledby="comp-h"></div>
+                <button class="btn" type="button" id="comp-save" disabled>Save competitions</button>
                 <div class="alert" id="comp-alert" hidden role="alert"></div>
                 <div class="saved" id="comp-saved" hidden role="status"></div>
             </section>
@@ -389,8 +386,8 @@
                 <span>I want to join a competition</span>
             </label>
             <div class="comp-pick" id="comp-pick" hidden>
-                <div class="comp-list" id="comp-list"></div>
-                <button type="button" class="linkbtn comp-more" id="comp-more">+ Add another competition</button>
+                <p class="photo-tips">Tick every competition you want to join.</p>
+                <div class="comp-checks" id="comp-checks"></div>
                 <p class="photo-tips">Not sure yet? You can sign up or change this later in <b>My registration</b>.</p>
             </div>
             <small class="err" data-for="competitions"></small>
@@ -410,9 +407,9 @@
     </div>
 </main>
 <footer>NO TURNING BACK · BGYF 2026</footer>
-<script src="config.js?v=16"></script>
-<script src="badge.js?v=16"></script>
-<script src="program.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="badge.js?v=17"></script>
+<script src="program.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

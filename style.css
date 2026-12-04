@@ -651,3 +651,40 @@ footer { max-width: 580px; margin: 18px auto 0; text-align: center; color: rgba(
 .comp-chip .comp-rm { width: 26px; height: 26px; font-size: 1rem; background: transparent; border-color: rgba(246, 241, 221, .35); color: var(--cream); }
 .comp-add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .comp-add-row .btn { padding: 10px 18px; }
+
+/* ---------- Competitions as checkboxes ---------- */
+.comp-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.comp-check { position: relative; cursor: pointer; }
+.comp-check input { position: absolute; opacity: 0; pointer-events: none; }
+.comp-check span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px 8px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream-2);
+    font-size: .92rem;
+    font-weight: 500;
+    user-select: none;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.comp-check span::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 4px;
+    border: 1.5px solid var(--line);
+    background: #fff center / 12px no-repeat;
+}
+.comp-check:hover span { border-color: var(--orange); }
+.comp-check input:checked + span { background: var(--asphalt); border-color: var(--asphalt); color: var(--cream); }
+.comp-check input:checked + span::before {
+    border-color: var(--orange);
+    background-color: var(--orange);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1c1c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+}
+.comp-check input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.comp-pick .photo-tips:first-child { margin: 0; }
+#comp-save { justify-self: start; }

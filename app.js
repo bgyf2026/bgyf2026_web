@@ -979,58 +979,43 @@ async function refreshMe() {
 }
 
 // ================= COMPETITIONS =================
-// The list of competitions is COMPETITIONS in program.js.
-const MAX_COMPS = 8;   // keep the same as MAX_COMPS in Code.gs
+// The list of competitions is COMPETITIONS in program.js. People may join as many as they like.
 
-/** Fills a dropdown with the competitions not already taken (keeps its own choice). */
-function compOptions(select, taken, current, placeholder) {
-    select.replaceChildren(new Option(placeholder || 'Choose a competition', ''));
-    COMPETITIONS.forEach((c) => { if (c === current || !taken.includes(c)) select.add(new Option(c, c)); });
-    select.value = current || '';
+/** Draws one checkbox per competition into box, ticking the ones in selected. */
+function compChecks(box, selected, onChange) {
+    box.replaceChildren();
+    // keep any older competition names the person already has, so saving never drops them silently
+    const names = COMPETITIONS.concat((selected || []).filter((c) => !COMPETITIONS.includes(c)));
+    names.forEach((c) => {
+        const lab = el('label', 'comp-check');
+        const inp = el('input');
+        inp.type = 'checkbox';
+        inp.value = c;
+        inp.checked = (selected || []).includes(c);
+        if (onChange) inp.addEventListener('change', onChange);
+        lab.append(inp, el('span', '', c));
+        box.append(lab);
+    });
 }
+const checkedComps = (box) => [...box.querySelectorAll('input:checked')].map((i) => i.value);
 
-// ---- on the registration form: a tick box that reveals one or more dropdowns
-const compList = $('comp-list');
+// ---- on the registration form: a tick box that reveals the competition checkboxes
 function regComps() {
-    return [...compList.querySelectorAll('select')].map((x) => x.value).filter(Boolean);
-}
-function refreshCompSelects() {
-    const sels = [...compList.querySelectorAll('select')];
-    sels.forEach((sel) => compOptions(sel, sels.filter((o) => o !== sel).map((o) => o.value).filter(Boolean), sel.value));
-    $('comp-more').hidden = sels.length >= Math.min(MAX_COMPS, COMPETITIONS.length) || sels.some((x) => !x.value);
-}
-function addCompRow() {
-    const row = el('div', 'comp-row');
-    const sel = el('select');
-    sel.setAttribute('aria-label', 'Competition');
-    sel.addEventListener('change', () => {
-        form.querySelector('.err[data-for="competitions"]').textContent = '';
-        refreshCompSelects();
-    });
-    const rm = el('button', 'comp-rm', '×');
-    rm.type = 'button';
-    rm.setAttribute('aria-label', 'Remove this competition');
-    rm.addEventListener('click', () => {
-        row.remove();
-        if (!compList.children.length) { $('comp-join').checked = false; $('comp-pick').hidden = true; }
-        refreshCompSelects();
-    });
-    row.append(sel, rm);
-    compList.append(row);
-    refreshCompSelects();
-    sel.focus();
+    return checkedComps($('comp-checks'));
 }
 function resetRegComps() {
-    compList.replaceChildren();
+    compChecks($('comp-checks'), [], clearCompErr);
     $('comp-join').checked = false;
     $('comp-pick').hidden = true;
 }
+function clearCompErr() {
+    form.querySelector('.err[data-for="competitions"]').textContent = '';
+}
 $('comp-join').addEventListener('change', (e) => {
     $('comp-pick').hidden = !e.target.checked;
-    form.querySelector('.err[data-for="competitions"]').textContent = '';
-    if (e.target.checked && !compList.children.length) addCompRow();
+    clearCompErr();
 });
-$('comp-more').addEventListener('click', addCompRow);
+compChecks($('comp-checks'), [], clearCompErr);
 
 // ---- in My registration: join or leave competitions at a later date
 const compWho = $('comp-who');
@@ -1044,13 +1029,18 @@ function renderComps() {
     if (!me.length) return;
     const keep = compWho.value;
     compWho.replaceChildren();
-    me.forEach((r) => {
-        const o = new Option(`${r.full_name} · ${r.reg_code}`, String(r.reg_code));
-        compWho.add(o);
-    });
+    me.forEach((r) => compWho.add(new Option(`${r.full_name} · ${r.reg_code}`, String(r.reg_code))));
     if (me.some((r) => String(r.reg_code) === keep)) compWho.value = keep;
     $('comp-who-wrap').hidden = me.length < 2;
     showComps();
+}
+
+function compChanged() {
+    const r = compTarget();
+    const now = checkedComps($('comp-mine')).slice().sort().join('|');
+    const was = (r && r.competitions ? r.competitions.slice() : []).sort().join('|');
+    $('comp-save').disabled = now === was;
+    hide($('comp-saved'));
 }
 
 function showComps() {
@@ -1058,57 +1048,36 @@ function showComps() {
     if (!r) return;
     const list = r.competitions || [];
     $('comp-intro').textContent = list.length
-        ? `${r.full_name} is signed up for:`
-        : `${r.full_name} hasn't joined a competition yet. Pick one below to sign up.`;
-    const ul = $('comp-current');
-    ul.replaceChildren();
-    list.forEach((c) => {
-        const li = el('li', 'comp-chip');
-        li.append(el('span', '', c));
-        const rm = el('button', 'comp-rm', '×');
-        rm.type = 'button';
-        rm.setAttribute('aria-label', `Leave ${c}`);
-        rm.addEventListener('click', () => saveComps(r, list.filter((x) => x !== c), `You left ${c}.`, rm));
-        li.append(rm);
-        ul.append(li);
-    });
-    ul.hidden = !list.length;
-    compOptions($('comp-new'), list, '', list.length ? 'Join another competition' : 'Choose a competition');
-    const full = list.length >= MAX_COMPS || $('comp-new').options.length < 2;
-    $('comp-new').disabled = full;
-    $('comp-add').disabled = full;
+        ? `${r.full_name} is in ${list.length} competition${list.length === 1 ? '' : 's'}. Tick or untick, then save.`
+        : `${r.full_name} hasn't joined a competition yet. Tick the ones to join, then save.`;
+    compChecks($('comp-mine'), list, compChanged);
+    $('comp-save').disabled = true;
 }
 
 compWho.addEventListener('change', () => { hide($('comp-saved')); hide($('comp-alert')); showComps(); });
 
-$('comp-add').addEventListener('click', () => {
+$('comp-save').addEventListener('click', async () => {
     const r = compTarget();
-    const c = $('comp-new').value;
-    hide($('comp-alert'));
-    if (!c) { show($('comp-alert'), 'Choose a competition first.'); return; }
-    saveComps(r, (r.competitions || []).concat(c), `You're signed up for ${c}.`, $('comp-add'));
-});
-
-async function saveComps(r, list, msg, btn) {
+    if (!r) return;
+    const list = checkedComps($('comp-mine'));
+    const btn = $('comp-save');
     hide($('comp-saved'));
     hide($('comp-alert'));
-    const label = btn.textContent;
     btn.disabled = true;
-    if (btn.id === 'comp-add') btn.textContent = 'Saving…';
+    btn.textContent = 'Saving…';
     try {
         const out = await callApi({ action: 'competitions', reg_code: r.reg_code, auth_name: r.full_name, auth_church: r.local_church, competitions: list });
         if (!out.ok) throw new Error(out.error || 'failed');
         saveMe((loadMe() || []).map((x) => (String(x.reg_code) === String(out.result.reg_code) ? Object.assign({}, x, out.result) : x)));
         renderMe();
-        show($('comp-saved'), msg);
+        show($('comp-saved'), list.length ? `Saved. You're in: ${list.join(', ')}.` : "Saved. You're not in any competition now.");
     } catch (err) {
         show($('comp-alert'), err.message && err.message !== 'failed' ? err.message : 'Could not save. Check your internet connection and try again.');
-    } finally {
         btn.disabled = false;
-        btn.textContent = label;
-        if (btn.id === 'comp-add') showComps();
+    } finally {
+        btn.textContent = 'Save competitions';
     }
-}
+});
 
 // ---------- start ----------
 initProgram();
