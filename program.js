@@ -71,7 +71,7 @@ const PROGRAM = [
             { time: '11:30 AM', title: 'Lunch and Siesta' },
             { time: '1:00 PM', title: 'Praise and Worship', by: 'Nogpo Grace Gospel Church of Christ' },
             { time: '1:15 PM', title: 'Teaching and Instrumental Competition' },
-            { time: '3:00 PM', title: 'Sports Fest' },
+            { time: '3:00 PM', title: 'Bible Games' },
             { time: '5:00 PM', title: 'Personal Preparation' },
             { time: '6:00 PM', title: 'Dinner' },
             { time: '6:45 PM', title: 'Praise and Worship', by: 'Jovellar Grace Gospel Church of Christ' },
@@ -103,7 +103,7 @@ const PROGRAM = [
             { time: '11:30 AM', title: 'Lunch and Siesta' },
             { time: '1:00 PM', title: 'Praise and Worship', by: 'Garchitorena Grace Gospel Church of Christ' },
             { time: '1:15 PM', title: 'Preaching, Song Composition, & Music Video Competition' },
-            { time: '4:00 PM', title: 'Recollection Booth' },
+            { time: '3:00 PM', title: 'Sports and Recollection Booth' },
             { time: '5:00 PM', title: 'Personal Preparation' },
             { time: '6:00 PM', title: 'Dinner' },
             { time: '6:45 PM', title: 'Praise and Worship', by: 'Bicol Grace Gospel Fellowship' },
@@ -114,7 +114,8 @@ const PROGRAM = [
                     'Adiangao Grace Gospel Church of Christ', 'Ptr. Josue Taduran', 'Blessed Assurance'),
             },
             { time: '8:00 PM', title: 'Bible Quiz, Memory Verse and Choir' },
-            { time: '9:30 PM', title: 'Commitment Night', highlight: true },
+            { time: '9:00 PM', title: 'Drama' },
+            { time: '9:15 PM', title: 'Commitment Night', highlight: true },
             { time: '10:30 PM', title: 'Sit Beside and Fellowship' },
             { time: '12:00 AM', title: 'Lights Off' },
         ],
@@ -149,4 +150,23 @@ const PROGRAM = [
             { time: '11:30 AM', title: 'Lunch and Departure' },
         ],
     },
+];
+
+// ===================================================================
+//  COMPETITIONS people can sign up for (registration form and
+//  "My registration"). Edit this list to add, rename or remove one.
+//  The admin page counts entries by these names.
+// ===================================================================
+const COMPETITIONS = [
+    'Teaching',
+    'Instrumental',
+    'Singing: Solo',
+    'Singing: Duet',
+    'Singing: Trio',
+    'Preaching',
+    'Song Composition',
+    'Music Video',
+    'Bible Quiz',
+    'Memory Verse',
+    'Choir',
 ];

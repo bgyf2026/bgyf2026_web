@@ -96,7 +96,8 @@
 /* registrant list */
 .list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .list-head .panel-note { margin: 0; }
-.filters { display: grid; grid-template-columns: 2fr repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.filters input { grid-column: span 2; }
 .filters input, .filters select {
     width: 100%;
     font: inherit;

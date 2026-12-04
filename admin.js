@@ -3,7 +3,7 @@
 
 const $ = (id) => document.getElementById(id);
 const PW_KEY = 'bgyf2026_admin_pw';   // kept for this browser tab only (sessionStorage)
-const ROLES = ['Youth Delegate', 'Pastor', 'BGYF Officer', 'Workers', 'Church Member/Volunteer'];
+const ROLES = ['Youth Delegate', 'Pastor', 'BGYF Officer', 'Worker', 'Church Member/Volunteer'];
 const SAMPLE_PHOTOS = { Male: 'assets/avatar-male.jpg', Female: 'assets/avatar-female.jpg' };
 const TEAMS = ['Red', 'Blue', 'Yellow', 'Green'];
 const TEAM_ROLE = 'Youth Delegate';
@@ -186,6 +186,7 @@ function render() {
     });
     bars('by-church', [...byChurch.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label)), total);
 
+    renderComps(R);
     renderDays(R);
     renderTeams();
     fillFilters(R);
@@ -261,6 +262,21 @@ async function setTeam(r, select) {
     }
 }
 
+/** Entries per competition (names from COMPETITIONS in program.js, plus any older names still in the Sheet). */
+function renderComps(R) {
+    const counts = new Map(COMPETITIONS.map((c) => [c, 0]));
+    R.forEach((r) => (r.competitions || []).forEach((c) => counts.set(c, (counts.get(c) || 0) + 1)));
+    const people = R.filter((r) => (r.competitions || []).length).length;
+    bars('by-comp', [...counts].map(([label, n]) => ({ label, n })), 0);
+    $('comp-note').textContent = `${people} registrant${people === 1 ? '' : 's'} joined at least one competition. Filter the list below to see who.`;
+    const sel = $('f-comp');
+    const keep = sel.value;
+    sel.length = 1;
+    [...counts.keys()].forEach((c) => sel.add(new Option(c, c)));
+    sel.add(new Option('Any competition', '*'));
+    sel.value = keep;
+}
+
 /** Column chart of registrations per day, from the first registration to the last. */
 function renderDays(R) {
     const box = $('by-day');
@@ -319,12 +335,14 @@ function shown() {
     const pay = $('f-pay').value;
     const photo = $('f-photo').value;
     const team = $('f-team').value;
+    const comp = $('f-comp').value;
     return DATA.registrants
         .filter((r) => !q || [r.full_name, r.reg_code, r.local_church, r.email].join(' ').toLowerCase().includes(q))
         .filter((r) => !role || r.role === role)
         .filter((r) => !church || r.local_church.trim() === church)
         .filter((r) => !pay || (pay === 'none' ? r.role === FEE_ROLE && !r.payment : pay === 'nofee' ? r.role !== FEE_ROLE && !r.payment : r.payment === pay))
         .filter((r) => !photo || (photo === 'yes' ? r.has_photo : !r.has_photo))
+        .filter((r) => !comp || (comp === '*' ? (r.competitions || []).length : (r.competitions || []).includes(comp)))
         .filter((r) => !team || (team === 'none' ? r.role === TEAM_ROLE && !r.team : r.team === team))
         .sort((a, b) => a.full_name.localeCompare(b.full_name));
 }
@@ -437,7 +455,7 @@ $('cash-all').addEventListener('click', () => {
     markCash(list, $('cash-all'));
 });
 
-['f-q', 'f-role', 'f-church', 'f-pay', 'f-team', 'f-photo'].forEach((id) => $(id).addEventListener('input', renderTable));
+['f-q', 'f-role', 'f-church', 'f-pay', 'f-team', 'f-comp', 'f-photo'].forEach((id) => $(id).addEventListener('input', renderTable));
 $('use-sample').addEventListener('change', renderTable);
 
 // ---------- badges ----------

@@ -7,7 +7,8 @@ const ROLE_COLORS = {
     'Youth Delegate': ['#ee7a22', '#1c1c1c'],
     'Pastor': ['#1c1c1c', '#f6cb4c'],
     'BGYF Officer': ['#6a3d9a', '#f6f1dd'],
-    'Workers': ['#7a4a1f', '#f6f1dd'],
+    'Worker': ['#7a4a1f', '#f6f1dd'],
+    'Workers': ['#7a4a1f', '#f6f1dd'],   // older name
     'Church Member/Volunteer': ['#5f6b73', '#f6f1dd'],
 };
 const TEAM_COLORS = {

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="admin.css?v=5">
+<link rel="stylesheet" href="admin.css?v=6">
 </head>
 <body class="admin">
 
@@ -89,6 +89,11 @@
             <p class="panel-note" id="pay-note"></p>
         </article>
         <article class="panel wide">
+            <h2>Competition entries</h2>
+            <p class="panel-note" id="comp-note"></p>
+            <div class="bars" id="by-comp"></div>
+        </article>
+        <article class="panel wide">
             <h2>By local church</h2>
             <div class="bars" id="by-church"></div>
         </article>
@@ -126,6 +131,7 @@
                 <option value="Green">Green team</option>
                 <option value="none">Youth Delegates without a team</option>
             </select>
+            <select id="f-comp" aria-label="Competition"><option value="">All, any or no competition</option></select>
             <select id="f-photo" aria-label="Photo">
                 <option value="">Any photo</option>
                 <option value="yes">With photo</option>
@@ -182,7 +188,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="config.js?v=13"></script>
-<script src="badge.js?v=13"></script>
-<script src="admin.js?v=5"></script>
+<script src="badge.js?v=14"></script>
+<script src="program.js?v=16"></script>
+<script src="admin.js?v=6"></script>
 </body>
 </html>

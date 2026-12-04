@@ -619,3 +619,35 @@ footer { max-width: 580px; margin: 18px auto 0; text-align: center; color: rgba(
 .otc-info p { margin: 6px 0 0; font-size: .92rem; color: rgba(246, 241, 221, .85); }
 .otc-info p b { color: var(--cream); }
 .pay-summary div[hidden] { display: none; }
+
+/* ---------- Competitions ---------- */
+.check-row { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: .95rem; cursor: pointer; }
+.check-row input { width: 18px; height: 18px; accent-color: var(--orange); flex: none; }
+.comp-pick { display: grid; gap: 8px; margin-top: 8px; padding: 12px; border-radius: 12px; border: 1.5px dashed var(--line); }
+.comp-list { display: grid; gap: 8px; }
+.comp-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.comp-rm {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--cream-2);
+    color: var(--muted);
+    font: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.comp-rm:hover { border-color: var(--bad); color: var(--bad); }
+.comp-more { justify-self: start; color: var(--orange); font-weight: 700; text-decoration: none; }
+.comp-pick .photo-tips { margin: 0; }
+
+.comp-box { display: grid; gap: 10px; margin: 6px 0 8px; padding: 18px; border-radius: 14px; border: 1.5px solid var(--line); background: rgba(255, 250, 240, .6); }
+.comp-box h2 { margin: 0; }
+.comp-box .hint { margin: 0; }
+.comp-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.comp-chips[hidden] { display: none; }
+.comp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 14px; border-radius: 999px; background: var(--asphalt); color: var(--cream); font-weight: 600; font-size: .9rem; }
+.comp-chip .comp-rm { width: 26px; height: 26px; font-size: 1rem; background: transparent; border-color: rgba(246, 241, 221, .35); color: var(--cream); }
+.comp-add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.comp-add-row .btn { padding: 10px 18px; }

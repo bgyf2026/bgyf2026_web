@@ -259,6 +259,8 @@ function readForm() {
         email: t('email').toLowerCase(),
         local_church: churchValue(form),
         role: t('role'),
+        wantsComp: $('comp-join').checked,
+        competitions: $('comp-join').checked ? regComps() : [],
         consent: f.get('consent') === '1',
         website: t('website'),
     };
@@ -272,6 +274,7 @@ function localCheck(d) {
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) e.email = 'Please enter a valid email address, or leave it blank.';
     if (!d.local_church) e.local_church = 'Please select or type your local church.';
     if (!d.role) e.role = 'Please select your role.';
+    if (d.wantsComp && !d.competitions.length) e.competitions = 'Choose a competition, or untick the box.';
     if (!d.consent) e.consent = 'Please agree to the data privacy notice.';
     return e;
 }
@@ -290,7 +293,7 @@ form.addEventListener('submit', async (ev) => {
         if (out.ok) {
             $('s-name').textContent = out.full_name;
             $('s-code').textContent = out.reg_code;
-            saveMe([{ reg_code: out.reg_code, full_name: out.full_name, sex: data.sex, local_church: data.local_church, role: data.role, registered_at: 'Just now', has_photo: !!out.has_photo }]);
+            saveMe([{ reg_code: out.reg_code, full_name: out.full_name, sex: data.sex, local_church: data.local_church, role: data.role, registered_at: 'Just now', has_photo: !!out.has_photo, competitions: out.competitions || data.competitions }]);
             renderMe();
             hide(form);
             show($('success'));
@@ -310,6 +313,7 @@ form.addEventListener('submit', async (ev) => {
 
 $('again').addEventListener('click', () => {
     form.reset();
+    resetRegComps();
     churchOther.hidden = true;
     clearErrors(form, $('alert'));
     hide($('success'));
@@ -496,6 +500,7 @@ function payLabel(st, role) {
 
 function renderMe() {
     renderPhotoTab();
+    renderComps();
     prefillPayCodes();
     const me = loadMe();
     const cards = $('me-cards');
@@ -971,6 +976,138 @@ async function refreshMe() {
         saveMe(me.map((r) => byCode.get(String(r.reg_code)) || r));
         renderMe();
     } catch (e) { /* offline: keep what is saved */ }
+}
+
+// ================= COMPETITIONS =================
+// The list of competitions is COMPETITIONS in program.js.
+const MAX_COMPS = 8;   // keep the same as MAX_COMPS in Code.gs
+
+/** Fills a dropdown with the competitions not already taken (keeps its own choice). */
+function compOptions(select, taken, current, placeholder) {
+    select.replaceChildren(new Option(placeholder || 'Choose a competition', ''));
+    COMPETITIONS.forEach((c) => { if (c === current || !taken.includes(c)) select.add(new Option(c, c)); });
+    select.value = current || '';
+}
+
+// ---- on the registration form: a tick box that reveals one or more dropdowns
+const compList = $('comp-list');
+function regComps() {
+    return [...compList.querySelectorAll('select')].map((x) => x.value).filter(Boolean);
+}
+function refreshCompSelects() {
+    const sels = [...compList.querySelectorAll('select')];
+    sels.forEach((sel) => compOptions(sel, sels.filter((o) => o !== sel).map((o) => o.value).filter(Boolean), sel.value));
+    $('comp-more').hidden = sels.length >= Math.min(MAX_COMPS, COMPETITIONS.length) || sels.some((x) => !x.value);
+}
+function addCompRow() {
+    const row = el('div', 'comp-row');
+    const sel = el('select');
+    sel.setAttribute('aria-label', 'Competition');
+    sel.addEventListener('change', () => {
+        form.querySelector('.err[data-for="competitions"]').textContent = '';
+        refreshCompSelects();
+    });
+    const rm = el('button', 'comp-rm', '×');
+    rm.type = 'button';
+    rm.setAttribute('aria-label', 'Remove this competition');
+    rm.addEventListener('click', () => {
+        row.remove();
+        if (!compList.children.length) { $('comp-join').checked = false; $('comp-pick').hidden = true; }
+        refreshCompSelects();
+    });
+    row.append(sel, rm);
+    compList.append(row);
+    refreshCompSelects();
+    sel.focus();
+}
+function resetRegComps() {
+    compList.replaceChildren();
+    $('comp-join').checked = false;
+    $('comp-pick').hidden = true;
+}
+$('comp-join').addEventListener('change', (e) => {
+    $('comp-pick').hidden = !e.target.checked;
+    form.querySelector('.err[data-for="competitions"]').textContent = '';
+    if (e.target.checked && !compList.children.length) addCompRow();
+});
+$('comp-more').addEventListener('click', addCompRow);
+
+// ---- in My registration: join or leave competitions at a later date
+const compWho = $('comp-who');
+function compTarget() {
+    const me = loadMe() || [];
+    return me.find((r) => String(r.reg_code) === compWho.value) || me[0] || null;
+}
+
+function renderComps() {
+    const me = loadMe() || [];
+    if (!me.length) return;
+    const keep = compWho.value;
+    compWho.replaceChildren();
+    me.forEach((r) => {
+        const o = new Option(`${r.full_name} · ${r.reg_code}`, String(r.reg_code));
+        compWho.add(o);
+    });
+    if (me.some((r) => String(r.reg_code) === keep)) compWho.value = keep;
+    $('comp-who-wrap').hidden = me.length < 2;
+    showComps();
+}
+
+function showComps() {
+    const r = compTarget();
+    if (!r) return;
+    const list = r.competitions || [];
+    $('comp-intro').textContent = list.length
+        ? `${r.full_name} is signed up for:`
+        : `${r.full_name} hasn't joined a competition yet. Pick one below to sign up.`;
+    const ul = $('comp-current');
+    ul.replaceChildren();
+    list.forEach((c) => {
+        const li = el('li', 'comp-chip');
+        li.append(el('span', '', c));
+        const rm = el('button', 'comp-rm', '×');
+        rm.type = 'button';
+        rm.setAttribute('aria-label', `Leave ${c}`);
+        rm.addEventListener('click', () => saveComps(r, list.filter((x) => x !== c), `You left ${c}.`, rm));
+        li.append(rm);
+        ul.append(li);
+    });
+    ul.hidden = !list.length;
+    compOptions($('comp-new'), list, '', list.length ? 'Join another competition' : 'Choose a competition');
+    const full = list.length >= MAX_COMPS || $('comp-new').options.length < 2;
+    $('comp-new').disabled = full;
+    $('comp-add').disabled = full;
+}
+
+compWho.addEventListener('change', () => { hide($('comp-saved')); hide($('comp-alert')); showComps(); });
+
+$('comp-add').addEventListener('click', () => {
+    const r = compTarget();
+    const c = $('comp-new').value;
+    hide($('comp-alert'));
+    if (!c) { show($('comp-alert'), 'Choose a competition first.'); return; }
+    saveComps(r, (r.competitions || []).concat(c), `You're signed up for ${c}.`, $('comp-add'));
+});
+
+async function saveComps(r, list, msg, btn) {
+    hide($('comp-saved'));
+    hide($('comp-alert'));
+    const label = btn.textContent;
+    btn.disabled = true;
+    if (btn.id === 'comp-add') btn.textContent = 'Saving…';
+    try {
+        const out = await callApi({ action: 'competitions', reg_code: r.reg_code, auth_name: r.full_name, auth_church: r.local_church, competitions: list });
+        if (!out.ok) throw new Error(out.error || 'failed');
+        saveMe((loadMe() || []).map((x) => (String(x.reg_code) === String(out.result.reg_code) ? Object.assign({}, x, out.result) : x)));
+        renderMe();
+        show($('comp-saved'), msg);
+    } catch (err) {
+        show($('comp-alert'), err.message && err.message !== 'failed' ? err.message : 'Could not save. Check your internet connection and try again.');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+        if (btn.id === 'comp-add') showComps();
+    }
 }
 
 // ---------- start ----------

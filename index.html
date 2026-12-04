@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <main class="card">
@@ -52,6 +52,23 @@
             <div id="me-cards"></div>
             <p class="logout"><button type="button" class="linkbtn" id="logout">Not you? Log out</button></p>
             <div id="saved" class="saved" hidden role="status"></div>
+
+            <!-- ===== COMPETITIONS ===== -->
+            <section class="comp-box" id="comp-box" aria-labelledby="comp-h">
+                <h2 id="comp-h">Competitions</h2>
+                <label class="field" id="comp-who-wrap" hidden>
+                    <span>Signing up</span>
+                    <select id="comp-who"></select>
+                </label>
+                <p class="hint left" id="comp-intro"></p>
+                <ul class="comp-chips" id="comp-current"></ul>
+                <div class="comp-add-row">
+                    <select id="comp-new" aria-label="Competition to join"></select>
+                    <button class="btn" type="button" id="comp-add">Join</button>
+                </div>
+                <div class="alert" id="comp-alert" hidden role="alert"></div>
+                <div class="saved" id="comp-saved" hidden role="status"></div>
+            </section>
 
             <!-- ===== EDIT PROFILE ===== -->
             <div id="edit" class="edit" hidden>
@@ -360,11 +377,24 @@
                 <label><input type="radio" name="role" value="Youth Delegate" required><span>Youth Delegate</span></label>
                 <label><input type="radio" name="role" value="Pastor"><span>Pastor</span></label>
                 <label><input type="radio" name="role" value="BGYF Officer"><span>BGYF Officer</span></label>
-                <label><input type="radio" name="role" value="Workers"><span>Workers</span></label>
+                <label><input type="radio" name="role" value="Worker"><span>Worker</span></label>
                 <label><input type="radio" name="role" value="Church Member/Volunteer"><span>Church Member/Volunteer</span></label>
             </div>
             <small class="err" data-for="role"></small>
         </fieldset>
+
+        <div class="field comp-field">
+            <label class="check-row">
+                <input type="checkbox" id="comp-join">
+                <span>I want to join a competition</span>
+            </label>
+            <div class="comp-pick" id="comp-pick" hidden>
+                <div class="comp-list" id="comp-list"></div>
+                <button type="button" class="linkbtn comp-more" id="comp-more">+ Add another competition</button>
+                <p class="photo-tips">Not sure yet? You can sign up or change this later in <b>My registration</b>.</p>
+            </div>
+            <small class="err" data-for="competitions"></small>
+        </div>
 
         <label class="consent">
             <input type="checkbox" name="consent" value="1">
@@ -380,9 +410,9 @@
     </div>
 </main>
 <footer>NO TURNING BACK · BGYF 2026</footer>
-<script src="config.js?v=15"></script>
-<script src="badge.js?v=15"></script>
-<script src="program.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="badge.js?v=16"></script>
+<script src="program.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
