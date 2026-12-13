@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="admin.css?v=9">
+<link rel="stylesheet" href="admin.css?v=11">
 </head>
 <body class="admin">
 
@@ -46,30 +46,150 @@
         </div>
     </header>
 
-    <!-- headline numbers -->
-    <section class="kpis" id="kpis" aria-label="Summary"></section>
+    <nav class="adm-nav" aria-label="Admin sections">
+        <a href="#sec-overview">Overview</a>
+        <a href="#sec-payments">Payments <span class="nav-count" id="nav-pay"></span></a>
+        <a href="#sec-registrants">Registrants <span class="nav-count muted" id="nav-reg"></span></a>
+        <a href="#sec-teams">Teams</a>
+        <a href="#sec-competitions">Competitions</a>
+        <a href="#sec-stats">Statistics</a>
+    </nav>
 
-    <!-- Youth Delegate teams -->
-    <section class="panel teams-panel" aria-labelledby="teams-h">
-        <div class="list-head">
-            <h2 id="teams-h">Youth Delegate teams</h2>
-            <p class="panel-note" id="teams-note"></p>
-        </div>
-        <div class="team-tiles" id="team-tiles"></div>
-        <div class="team-actions">
-            <button class="btn small-btn" type="button" id="assign-new">Assign delegates without a team</button>
-            <button class="btn ghost small-btn" type="button" id="assign-all">Reshuffle all teams</button>
-            <label class="switch">
-                <input type="checkbox" id="teams-visible">
-                <span>Show teams to delegates (pass card and badge)</span>
-            </label>
-        </div>
-        <p class="panel-note team-help">Assigning keeps teams the same size and mixes boys and girls, ages and churches. Change anyone's team in the list below; reshuffling replaces every team, including your changes.</p>
-        <p class="bulk-status team-status" id="team-status" aria-live="polite"></p>
+    <!-- 1. OVERVIEW: the headline numbers -->
+    <section class="adm-section" id="sec-overview" aria-label="Overview">
+        <section class="kpis" id="kpis" aria-label="Summary"></section>
     </section>
 
-    <!-- breakdowns -->
-    <section class="adm-grid">
+    <!-- 2. PAYMENTS: what needs action first -->
+    <section class="adm-section" id="sec-payments" aria-labelledby="sec-payments-h">
+        <h2 class="sec-title" id="sec-payments-h">Payments</h2>
+        <section class="panel verify-panel" aria-labelledby="verify-h">
+            <div class="list-head">
+                <h2 id="verify-h">GCash payments to verify</h2>
+                <p class="panel-note" id="verify-note"></p>
+            </div>
+            <p class="panel-note verify-help">Check each Reference No. and amount against your GCash transaction history, then press <b>Verify</b>. Use <b>Reject</b> if no matching payment came in; the person can then pay again.</p>
+            <div class="table-wrap" id="verify-wrap">
+                <table class="verify-table">
+                    <thead><tr><th>Sent</th><th>Reference No.</th><th class="num">Amount</th><th>For</th><th>Receipt</th><th></th></tr></thead>
+                    <tbody id="verify-rows"></tbody>
+                </table>
+            </div>
+            <p class="bulk-status verify-status" id="verify-status" aria-live="polite"></p>
+        </section>
+    </section>
+
+    <!-- 3. REGISTRANTS: the working list (cash, badges, teams, delete) -->
+    <section class="adm-section" id="sec-registrants" aria-labelledby="sec-registrants-h">
+        <h2 class="sec-title" id="sec-registrants-h">Registrants</h2>
+        <section class="panel list-panel" aria-labelledby="list-h">
+            <div class="list-head">
+                <h2 id="list-h">Registrants</h2>
+                <p class="panel-note" id="list-count"></p>
+            </div>
+
+            <div class="filters">
+                <input type="search" id="f-q" placeholder="Search name, code, church or email" aria-label="Search">
+                <select id="f-role" aria-label="Role"><option value="">All roles</option></select>
+                <select id="f-church" aria-label="Church"><option value="">All churches</option></select>
+                <select id="f-pay" aria-label="Payment">
+                    <option value="">Any payment</option>
+                    <option value="Verified">Paid</option>
+                    <option value="Pending">Pending verification</option>
+                    <option value="Over the counter">Paying over the counter</option>
+                    <option value="none">Not paid (Youth Delegates)</option>
+                    <option value="nofee">No fee (other roles)</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                <select id="f-team" aria-label="Team">
+                    <option value="">Any team</option>
+                    <option value="Red">Red team</option>
+                    <option value="Blue">Blue team</option>
+                    <option value="Yellow">Yellow team</option>
+                    <option value="Green">Green team</option>
+                    <option value="none">Youth Delegates without a team</option>
+                </select>
+                <select id="f-comp" aria-label="Competition"><option value="">All, any or no competition</option></select>
+                <select id="f-photo" aria-label="Photo">
+                    <option value="">Any photo</option>
+                    <option value="yes">With photo</option>
+                    <option value="no">No photo</option>
+                </select>
+            </div>
+
+            <div class="cash-bar">
+                <div>
+                    <b>Cash paid over the counter</b>
+                    <span class="panel-note">Record cash for anyone not yet paid: use the button on a row, or filter the list (for example by church) and mark everyone shown.</span>
+                </div>
+                <button class="btn small-btn" type="button" id="cash-all">Mark shown as paid (cash)</button>
+                <p class="bulk-status cash-status" id="cash-status" aria-live="polite"></p>
+            </div>
+
+            <div class="bulk">
+                <div>
+                    <b>Badges for the registrants shown below</b>
+                    <label class="check"><input type="checkbox" id="use-sample"> Include people without a photo (uses the sample photo)</label>
+                </div>
+                <div class="bulk-btns">
+                    <button class="btn small-btn" type="button" id="zip-btn">Download all as ZIP</button>
+                    <button class="btn ghost small-btn" type="button" id="print-btn">Print sheet (9 per page)</button>
+                </div>
+                <p class="bulk-status" id="bulk-status" aria-live="polite"></p>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th>Age</th><th>Sex</th><th>Photo</th><th>Payment</th><th></th></tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+
+    <!-- 4. TEAMS -->
+    <section class="adm-section" id="sec-teams" aria-labelledby="sec-teams-h">
+        <h2 class="sec-title" id="sec-teams-h">Teams</h2>
+        <section class="panel teams-panel" aria-labelledby="teams-h">
+            <div class="list-head">
+                <h2 id="teams-h">Youth Delegate teams</h2>
+                <p class="panel-note" id="teams-note"></p>
+            </div>
+            <div class="team-tiles" id="team-tiles"></div>
+            <div class="team-actions">
+                <button class="btn small-btn" type="button" id="assign-new">Assign delegates without a team</button>
+                <button class="btn ghost small-btn" type="button" id="assign-all">Reshuffle all teams</button>
+                <label class="switch">
+                    <input type="checkbox" id="teams-visible">
+                    <span>Show teams to delegates (pass card and badge)</span>
+                </label>
+            </div>
+            <p class="panel-note team-help">Assigning keeps teams the same size and mixes boys and girls, ages and churches. Change anyone's team in the Registrants list; reshuffling replaces every team, including your changes.</p>
+            <p class="bulk-status team-status" id="team-status" aria-live="polite"></p>
+        </section>
+    </section>
+
+    <!-- 5. COMPETITIONS -->
+    <section class="adm-section" id="sec-competitions" aria-labelledby="sec-competitions-h">
+        <h2 class="sec-title" id="sec-competitions-h">Competitions</h2>
+        <article class="panel">
+            <h2>Competition entries</h2>
+            <p class="panel-note" id="comp-note"></p>
+            <div class="table-wrap comp-table-wrap">
+                <table class="comp-table">
+                    <thead><tr><th>Competition</th><th class="num">Entries</th><th>Participants</th><th></th></tr></thead>
+                    <tbody id="by-comp"></tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+
+    <!-- 6. STATISTICS: reference breakdowns -->
+    <section class="adm-section" id="sec-stats" aria-labelledby="sec-stats-h">
+        <h2 class="sec-title" id="sec-stats-h">Statistics</h2>
+        <div class="adm-grid">
         <article class="panel">
             <h2>By role</h2>
             <div class="bars" id="by-role"></div>
@@ -83,22 +203,12 @@
             <h2>By sex</h2>
             <div class="bars" id="by-sex"></div>
         </article>
-        <article class="panel">
+        <article class="panel pay-panel">
             <h2>Payment (Youth Delegates)</h2>
             <div class="bars" id="by-pay"></div>
             <p class="panel-note" id="pay-note"></p>
         </article>
-        <article class="panel wide">
-            <h2>Competition entries</h2>
-            <p class="panel-note" id="comp-note"></p>
-            <div class="table-wrap comp-table-wrap">
-                <table class="comp-table">
-                    <thead><tr><th>Competition</th><th class="num">Entries</th><th>Participants</th><th></th></tr></thead>
-                    <tbody id="by-comp"></tbody>
-                </table>
-            </div>
-        </article>
-        <article class="panel wide">
+        <article class="panel">
             <h2>By local church</h2>
             <div class="bars" id="by-church"></div>
         </article>
@@ -106,88 +216,6 @@
             <h2>Registrations per day</h2>
             <div class="days" id="by-day"></div>
         </article>
-    </section>
-
-    <!-- GCash payments waiting for verification -->
-    <section class="panel verify-panel" aria-labelledby="verify-h">
-        <div class="list-head">
-            <h2 id="verify-h">GCash payments to verify</h2>
-            <p class="panel-note" id="verify-note"></p>
-        </div>
-        <p class="panel-note verify-help">Check each Reference No. and amount against your GCash transaction history, then press <b>Verify</b>. Use <b>Reject</b> if no matching payment came in; the person can then pay again.</p>
-        <div class="table-wrap" id="verify-wrap">
-            <table class="verify-table">
-                <thead><tr><th>Sent</th><th>Reference No.</th><th class="num">Amount</th><th>For</th><th>Receipt</th><th></th></tr></thead>
-                <tbody id="verify-rows"></tbody>
-            </table>
-        </div>
-        <p class="bulk-status verify-status" id="verify-status" aria-live="polite"></p>
-    </section>
-
-    <!-- registrant list -->
-    <section class="panel list-panel" aria-labelledby="list-h">
-        <div class="list-head">
-            <h2 id="list-h">Registrants</h2>
-            <p class="panel-note" id="list-count"></p>
-        </div>
-
-        <div class="filters">
-            <input type="search" id="f-q" placeholder="Search name, code, church or email" aria-label="Search">
-            <select id="f-role" aria-label="Role"><option value="">All roles</option></select>
-            <select id="f-church" aria-label="Church"><option value="">All churches</option></select>
-            <select id="f-pay" aria-label="Payment">
-                <option value="">Any payment</option>
-                <option value="Verified">Paid</option>
-                <option value="Pending">Pending verification</option>
-                <option value="Over the counter">Paying over the counter</option>
-                <option value="none">Not paid (Youth Delegates)</option>
-                <option value="nofee">No fee (other roles)</option>
-                <option value="Rejected">Rejected</option>
-            </select>
-            <select id="f-team" aria-label="Team">
-                <option value="">Any team</option>
-                <option value="Red">Red team</option>
-                <option value="Blue">Blue team</option>
-                <option value="Yellow">Yellow team</option>
-                <option value="Green">Green team</option>
-                <option value="none">Youth Delegates without a team</option>
-            </select>
-            <select id="f-comp" aria-label="Competition"><option value="">All, any or no competition</option></select>
-            <select id="f-photo" aria-label="Photo">
-                <option value="">Any photo</option>
-                <option value="yes">With photo</option>
-                <option value="no">No photo</option>
-            </select>
-        </div>
-
-        <div class="cash-bar">
-            <div>
-                <b>Cash paid over the counter</b>
-                <span class="panel-note">Record cash for anyone not yet paid: use the button on a row, or filter the list (for example by church) and mark everyone shown.</span>
-            </div>
-            <button class="btn small-btn" type="button" id="cash-all">Mark shown as paid (cash)</button>
-            <p class="bulk-status cash-status" id="cash-status" aria-live="polite"></p>
-        </div>
-
-        <div class="bulk">
-            <div>
-                <b>Badges for the registrants shown below</b>
-                <label class="check"><input type="checkbox" id="use-sample"> Include people without a photo (uses the sample photo)</label>
-            </div>
-            <div class="bulk-btns">
-                <button class="btn small-btn" type="button" id="zip-btn">Download all as ZIP</button>
-                <button class="btn ghost small-btn" type="button" id="print-btn">Print sheet (9 per page)</button>
-            </div>
-            <p class="bulk-status" id="bulk-status" aria-live="polite"></p>
-        </div>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th>Age</th><th>Sex</th><th>Photo</th><th>Payment</th><th></th></tr>
-                </thead>
-                <tbody id="rows"></tbody>
-            </table>
         </div>
     </section>
 </div>
@@ -211,6 +239,6 @@
 <script src="config.js?v=13"></script>
 <script src="badge.js?v=14"></script>
 <script src="program.js?v=20"></script>
-<script src="admin.js?v=9"></script>
+<script src="admin.js?v=10"></script>
 </body>
 </html>

@@ -188,6 +188,8 @@ function render() {
 
     renderComps(R);
     renderVerify();
+    $('nav-pay').textContent = waitingPayments().length || '';
+    $('nav-reg').textContent = R.length || '';
     renderDays(R);
     renderTeams();
     fillFilters(R);
@@ -804,6 +806,22 @@ function summary(res, where) {
     if (res.failed) msg += ` ${res.failed} could not be made; try again.`;
     return msg;
 }
+
+// ---------- section menu: highlight the section on screen ----------
+(() => {
+    const links = [...document.querySelectorAll('.adm-nav a')];
+    const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+    const mark = () => {
+        let cur = 0;
+        secs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < 120) cur = i; });
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = secs.length - 1;
+        links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    links.forEach((a) => a.addEventListener('click', () => setTimeout(mark, 400)));
+    setTimeout(mark, 0);
+})();
 
 // ---------- start ----------
 password = loadPw();
