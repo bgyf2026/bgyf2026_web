@@ -6,7 +6,7 @@
 //              { label: '...', items: ['...', '...'] } for a sub-list
 // ===================================================================
 
-const PROGRAM_UPDATED = 'Updated program as of September 26, 2026';
+const PROGRAM_UPDATED = 'Updated program as of November 30, 2026';
 
 const VESPER = (speaker, leader, call, prayer, hymn, special, text, offNum, offPrayer, closing) => [
     'Speaker: ' + speaker,
@@ -63,10 +63,7 @@ const PROGRAM = [
                 details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Anthony Cal', 'Ages 16–18: Ptr. Bhren Banac', 'Ages 19 and up: Ptr. Elmer Rosero'] }],
             },
             { time: '9:00 AM', title: 'Snacks' },
-            {
-                time: '9:30 AM', title: 'Lecture 2: Salvation',
-                details: [{ label: 'Lecturers', items: ['Ptr. Ian Rosales', 'Ptr. Kenneth Rosero', 'Ptr. Levi Seva'] }],
-            },
+            { time: '9:30 AM', title: 'Special Lecture: Love, Courtship, and Marriage', by: 'Ptr. Joel Bruzo' },
             { time: '10:30 AM', title: 'Bible Games & Team Games' },
             { time: '11:30 AM', title: 'Lunch and Siesta' },
             { time: '1:00 PM', title: 'Praise and Worship', by: 'Nogpo Grace Gospel Church of Christ' },
@@ -98,7 +95,10 @@ const PROGRAM = [
                 details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Vasquez', 'Ages 16–18: Ptr. Bitadora', 'Ages 19 and up: Ptr. Josue Taduran'] }],
             },
             { time: '9:00 AM', title: 'Snacks' },
-            { time: '9:30 AM', title: 'Special Lecture: Love, Courtship, and Marriage', by: 'Ptr. Joel Bruzo' },
+            {
+                time: '9:30 AM', title: 'Lecture 2: Salvation',
+                details: [{ label: 'Lecturers', items: ['Ptr. Ian Rosales', 'Ptr. Kenneth Rosero', 'Ptr. Levi Seva'] }],
+            },
             { time: '10:30 AM', title: 'Bible Games & Team Games' },
             { time: '11:30 AM', title: 'Lunch and Siesta' },
             { time: '1:00 PM', title: 'Praise and Worship', by: 'Garchitorena Grace Gospel Church of Christ' },
@@ -115,7 +115,7 @@ const PROGRAM = [
             },
             { time: '8:00 PM', title: 'Bible Quiz, Memory Verse and Choir' },
             { time: '9:00 PM', title: 'Drama' },
-            { time: '9:15 PM', title: 'Commitment Night', highlight: true },
+            { time: '9:15 PM', title: 'Recommitment Night', highlight: true },
             { time: '10:30 PM', title: 'Sit Beside and Fellowship' },
             { time: '12:00 AM', title: 'Lights Off' },
         ],
