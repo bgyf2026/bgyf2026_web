@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <main class="card">
@@ -41,9 +41,10 @@
 
     <div class="tabs" role="tablist">
         <button type="button" role="tab" id="t-register" aria-selected="true" aria-controls="tab-register">Register</button>
-        <button type="button" role="tab" id="t-check" aria-selected="false" aria-controls="tab-check">My registration &amp; program</button>
+        <button type="button" role="tab" id="t-check" aria-selected="false" aria-controls="tab-check">My registration</button>
         <button type="button" role="tab" id="t-photo" aria-selected="false" aria-controls="tab-photo">ID photo</button>
         <button type="button" role="tab" id="t-pay" aria-selected="false" aria-controls="tab-pay">Payment</button>
+        <button type="button" role="tab" id="t-prog" aria-selected="false" aria-controls="tab-prog">Program</button>
     </div>
 
     <!-- ============ CHECK REGISTRATION / PROGRAM ============ -->
@@ -115,14 +116,10 @@
                 </form>
             </div>
 
-            <h2 class="prog-title">Event Program</h2>
-            <p class="hint left" id="prog-updated"></p>
-            <div class="daytabs" id="daytabs" role="tablist"></div>
-            <ol class="timeline" id="timeline"></ol>
         </div>
 
         <form id="lookup" novalidate>
-            <p class="hint left">Log in with your name and church exactly as you registered to see your registration code and the event program.</p>
+            <p class="hint left">Log in with your name and church exactly as you registered to see your registration code, competitions and profile.</p>
             <label class="field">
                 <span>Full name</span>
                 <input type="text" name="full_name" maxlength="120" autocomplete="name" required>
@@ -140,6 +137,14 @@
     </section>
 
     <!-- ============ ID PHOTO ============ -->
+    <!-- ============ PROGRAM (open to everyone) ============ -->
+    <section id="tab-prog" role="tabpanel" aria-labelledby="t-prog" hidden>
+        <h2 class="prog-title">Event Program</h2>
+        <p class="hint left" id="prog-updated"></p>
+        <div class="daytabs" id="daytabs" role="tablist"></div>
+        <ol class="timeline" id="timeline"></ol>
+    </section>
+
     <section id="tab-photo" role="tabpanel" aria-labelledby="t-photo" hidden>
         <h2>ID photo</h2>
         <p class="hint left">Upload a portrait or selfie for your event ID badge. You can replace it any time before the event.</p>
@@ -305,7 +310,7 @@
         <p class="hint">Take a screenshot of this page and show it at the registration desk.</p>
         <div class="success-actions">
             <button class="btn" type="button" id="go-photo">Upload your ID photo</button>
-            <button class="btn ghost" type="button" id="see-program">View event program</button>
+            <button class="btn ghost" type="button" id="see-program">View my registration</button>
             <button class="btn ghost" type="button" id="again">Register another person</button>
         </div>
     </div>
@@ -407,9 +412,9 @@
     </div>
 </main>
 <footer>NO TURNING BACK · BGYF 2026</footer>
-<script src="config.js?v=17"></script>
-<script src="badge.js?v=17"></script>
-<script src="program.js?v=20"></script>
-<script src="app.js?v=17"></script>
+<script src="config.js?v=21"></script>
+<script src="badge.js?v=21"></script>
+<script src="program.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

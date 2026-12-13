@@ -229,6 +229,7 @@ const tabs = {
     check: [$('t-check'), $('tab-check')],
     photo: [$('t-photo'), $('tab-photo')],
     pay: [$('t-pay'), $('tab-pay')],
+    prog: [$('t-prog'), $('tab-prog')],
 };
 function openTab(name) {
     for (const [key, [btn, panel]] of Object.entries(tabs)) {
@@ -241,6 +242,7 @@ $('t-register').addEventListener('click', () => openTab('register'));
 $('t-check').addEventListener('click', () => openTab('check'));
 $('t-photo').addEventListener('click', () => openTab('photo'));
 $('t-pay').addEventListener('click', () => openTab('pay'));
+$('t-prog').addEventListener('click', () => openTab('prog'));
 let afterLogin = null; // tab to return to after logging in
 
 // ================= REGISTER =================
