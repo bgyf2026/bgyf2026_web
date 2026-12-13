@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="admin.css?v=8">
+<link rel="stylesheet" href="admin.css?v=9">
 </head>
 <body class="admin">
 
@@ -108,6 +108,22 @@
         </article>
     </section>
 
+    <!-- GCash payments waiting for verification -->
+    <section class="panel verify-panel" aria-labelledby="verify-h">
+        <div class="list-head">
+            <h2 id="verify-h">GCash payments to verify</h2>
+            <p class="panel-note" id="verify-note"></p>
+        </div>
+        <p class="panel-note verify-help">Check each Reference No. and amount against your GCash transaction history, then press <b>Verify</b>. Use <b>Reject</b> if no matching payment came in; the person can then pay again.</p>
+        <div class="table-wrap" id="verify-wrap">
+            <table class="verify-table">
+                <thead><tr><th>Sent</th><th>Reference No.</th><th class="num">Amount</th><th>For</th><th>Receipt</th><th></th></tr></thead>
+                <tbody id="verify-rows"></tbody>
+            </table>
+        </div>
+        <p class="bulk-status verify-status" id="verify-status" aria-live="polite"></p>
+    </section>
+
     <!-- registrant list -->
     <section class="panel list-panel" aria-labelledby="list-h">
         <div class="list-head">
@@ -195,6 +211,6 @@
 <script src="config.js?v=13"></script>
 <script src="badge.js?v=14"></script>
 <script src="program.js?v=19"></script>
-<script src="admin.js?v=8"></script>
+<script src="admin.js?v=9"></script>
 </body>
 </html>

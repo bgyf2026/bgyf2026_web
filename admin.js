@@ -187,6 +187,7 @@ function render() {
     bars('by-church', [...byChurch.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label)), total);
 
     renderComps(R);
+    renderVerify();
     renderDays(R);
     renderTeams();
     fillFilters(R);
@@ -434,6 +435,15 @@ function renderTable() {
             m.type = 'button';
             m.addEventListener('click', () => markCash([r], m));
             payBox.append(m);
+        } else if (r.payment === 'Pending') {
+            const p = waitingPayments().find((x) => String(x.ref).replace(/\s/g, '') === String(r.payment_ref).replace(/\s/g, ''));
+            if (p) {
+                const v = el('button', 'mini', 'Verify');
+                v.type = 'button';
+                v.title = `Verify GCash payment ${p.ref}`;
+                v.addEventListener('click', () => setPayStatus(p, 'Verified', v));
+                payBox.append(v);
+            }
         } else if (cashPaid) {
             const u = el('button', 'mini undo', 'Undo');
             u.type = 'button';
@@ -453,6 +463,113 @@ function renderTable() {
         tr.append(td);
         body.append(tr);
     });
+}
+
+// ---------- verify GCash payments ----------
+function waitingPayments() {
+    return (DATA.payments || []).filter((p) => p.status === 'Pending').sort((a, b) => String(a.submitted_at).localeCompare(String(b.submitted_at)));
+}
+
+function renderVerify() {
+    const list = waitingPayments();
+    const body = $('verify-rows');
+    body.replaceChildren();
+    $('verify-note').textContent = list.length
+        ? `${list.length} waiting · ${peso(list.reduce((a, p) => a + p.amount, 0))}`
+        : 'Nothing to verify';
+    $('verify-wrap').hidden = !list.length;
+    const byCode = new Map(DATA.registrants.map((r) => [String(r.reg_code), r]));
+    list.forEach((p) => {
+        const tr = el('tr');
+        const when = new Date(p.submitted_at);
+        tr.append(el('td', 'nowrap', isNaN(when) ? '' : when.toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
+        tr.append(el('td', 'mono', p.ref));
+        tr.append(el('td', 'num', peso(p.amount)));
+        const who = el('td');
+        const ul = el('ul', 'entrants');
+        String(p.codes).split(',').map((c) => c.trim()).filter(Boolean).forEach((c) => {
+            const r = byCode.get(c);
+            const li = el('li');
+            li.append(el('b', '', r ? r.full_name : '(deleted)'), el('span', '', ` · ${r ? r.local_church + ' · ' : ''}${c}`));
+            ul.append(li);
+        });
+        who.append(ul);
+        tr.append(who);
+        const rc = el('td');
+        if (p.has_receipt) {
+            const v = el('button', 'linkbtn', 'View');
+            v.type = 'button';
+            v.addEventListener('click', () => viewReceipt(p, v));
+            rc.append(v);
+        } else {
+            rc.append(el('span', 'muted-dash', '—'));
+        }
+        tr.append(rc);
+        const act = el('td', 'act');
+        const box = el('div', 'row-acts');
+        const ok = el('button', 'mini', 'Verify');
+        ok.type = 'button';
+        ok.addEventListener('click', () => setPayStatus(p, 'Verified', ok));
+        const no = el('button', 'mini reject', 'Reject');
+        no.type = 'button';
+        no.addEventListener('click', () => setPayStatus(p, 'Rejected', no));
+        box.append(ok, no);
+        act.append(box);
+        tr.append(act);
+        body.append(tr);
+    });
+}
+
+function payNames(p) {
+    const byCode = new Map(DATA.registrants.map((r) => [String(r.reg_code), r.full_name]));
+    return String(p.codes).split(',').map((c) => byCode.get(c.trim()) || c.trim()).join(', ');
+}
+
+async function setPayStatus(p, status, btn) {
+    const verb = status === 'Verified' ? 'Verify' : 'Reject';
+    const extra = status === 'Rejected' ? '\n\nThey will show as Not paid and can send a new payment.' : '';
+    if (!confirm(`${verb} ${peso(p.amount)} GCash payment ${p.ref}\nfor ${payNames(p)}?${extra}`)) return;
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = status === 'Verified' ? 'Verifying…' : 'Rejecting…';
+    try {
+        const out = await api({ op: 'pay_status', ref: p.ref, status });
+        if (!out.ok) throw new Error(out.error || 'failed');
+        DATA = Object.assign(DATA, out);
+        render();
+        $('verify-status').textContent = `Payment ${p.ref} (${payNames(p)}) ${status === 'Verified' ? 'verified: marked as Paid' : 'rejected'}.`;
+    } catch (err) {
+        btn.disabled = false;
+        btn.textContent = label;
+        $('verify-status').textContent = err.message && err.message !== 'failed' ? err.message : 'Could not save. Check your internet connection and try again.';
+    }
+}
+
+let receiptUrl = null;
+async function viewReceipt(p, btn) {
+    btn.disabled = true;
+    btn.textContent = 'Loading…';
+    try {
+        const out = await api({ op: 'receipt', ref: p.ref });
+        if (!out.ok) throw new Error('none');
+        const blob = await (await fetch(`data:${out.type};base64,${out.data}`)).blob();
+        if (receiptUrl) URL.revokeObjectURL(receiptUrl);
+        receiptUrl = URL.createObjectURL(blob);
+        $('modal-h').textContent = `Receipt · ${p.ref} · ${peso(p.amount)}`;
+        $('modal-img').src = receiptUrl;
+        $('modal-img').alt = `GCash receipt ${p.ref}`;
+        $('modal-dl').href = receiptUrl;
+        $('modal-dl').download = `Receipt ${p.ref}.jpg`;
+        $('modal-dl').textContent = 'Download receipt';
+        $('modal').classList.add('receipt');
+        $('modal').hidden = false;
+        $('modal-close').focus();
+    } catch (err) {
+        $('verify-status').textContent = "Could not load this receipt. Open it from the Receipt link in the Payments tab of the Sheet.";
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'View';
+    }
 }
 
 // ---------- delete a registrant ----------
@@ -575,6 +692,9 @@ async function oneBadge(r, btn) {
         $('modal-img').alt = `Event badge for ${r.full_name}`;
         $('modal-dl').href = modalUrl;
         $('modal-dl').download = fileName(r);
+        $('modal-h').textContent = 'Event badge';
+        $('modal-dl').textContent = 'Download PNG';
+        $('modal').classList.remove('receipt');
         $('modal').hidden = false;
         $('modal-close').focus();
     } catch (err) {
