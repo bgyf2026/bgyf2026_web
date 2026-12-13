@@ -264,3 +264,21 @@ td:last-child { text-align: right; }
 td .linkbtn.del-btn { color: var(--bad); font-weight: 600; }
 td .linkbtn.del-btn:hover { text-decoration: underline; }
 td .linkbtn.del-btn:disabled { color: var(--muted); cursor: wait; }
+
+/* ---------- Competition entries table ---------- */
+.comp-table-wrap { margin-top: 4px; }
+.comp-table th.num, .comp-table td.num { text-align: right; width: 70px; font-variant-numeric: tabular-nums; }
+.comp-table td { vertical-align: top; white-space: normal; }
+.comp-table td.comp-name { font-weight: 700; white-space: nowrap; }
+.comp-table td.num { font-weight: 700; font-size: 1rem; }
+.comp-table tr.none td { color: var(--muted); }
+.comp-table tr.none td.num { font-weight: 400; }
+.comp-table .old-name { font-weight: 400; color: var(--muted); }
+.comp-table td.act { text-align: right; white-space: nowrap; width: 1%; }
+.entrants { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.entrants b { font-weight: 600; }
+.entrants span { color: var(--muted); font-size: .84rem; }
+.entrants span { font-variant-numeric: tabular-nums; }
+@media print {
+    .comp-table td.act, .comp-table th:last-child { display: none; }
+}

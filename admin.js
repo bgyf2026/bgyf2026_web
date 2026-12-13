@@ -267,8 +267,43 @@ function renderComps(R) {
     const counts = new Map(COMPETITIONS.map((c) => [c, 0]));
     R.forEach((r) => (r.competitions || []).forEach((c) => counts.set(c, (counts.get(c) || 0) + 1)));
     const people = R.filter((r) => (r.competitions || []).length).length;
-    bars('by-comp', [...counts].map(([label, n]) => ({ label, n })), 0);
-    $('comp-note').textContent = `${people} registrant${people === 1 ? '' : 's'} joined at least one competition. Filter the list below to see who.`;
+    const body = $('by-comp');
+    body.replaceChildren();
+    [...counts].forEach(([name, n]) => {
+        if (!n && !COMPETITIONS.includes(name)) return;   // an old name nobody uses any more
+        const tr = el('tr', n ? '' : 'none');
+        const nameCell = el('td', 'comp-name', name);
+        if (!COMPETITIONS.includes(name)) nameCell.append(el('small', 'old-name', ' (no longer offered)'));
+        tr.append(nameCell, el('td', 'num', n ? String(n) : '—'));
+        const who = el('td');
+        const entrants = R.filter((r) => (r.competitions || []).includes(name)).sort((a, b) => a.full_name.localeCompare(b.full_name));
+        if (entrants.length) {
+            const ul = el('ul', 'entrants');
+            entrants.forEach((r) => {
+                const li = el('li');
+                li.append(el('b', '', r.full_name), el('span', '', ` · ${r.local_church} · ${r.reg_code}`));
+                ul.append(li);
+            });
+            who.append(ul);
+        } else {
+            who.append(el('span', 'muted-dash', 'No entries yet'));
+        }
+        const act = el('td', 'act');
+        if (n) {
+            const btn = el('button', 'linkbtn', 'Show in list');
+            btn.type = 'button';
+            btn.addEventListener('click', () => {
+                $('f-comp').value = name;
+                renderTable();
+                $('list-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            act.append(btn);
+        }
+        tr.append(who, act);
+        body.append(tr);
+    });
+    const entries = R.reduce((a, r) => a + (r.competitions || []).length, 0);
+    $('comp-note').textContent = `${entries} entr${entries === 1 ? 'y' : 'ies'} from ${people} registrant${people === 1 ? '' : 's'}.`;
     const sel = $('f-comp');
     const keep = sel.value;
     sel.length = 1;

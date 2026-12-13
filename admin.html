@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="admin.css?v=7">
+<link rel="stylesheet" href="admin.css?v=8">
 </head>
 <body class="admin">
 
@@ -91,7 +91,12 @@
         <article class="panel wide">
             <h2>Competition entries</h2>
             <p class="panel-note" id="comp-note"></p>
-            <div class="bars" id="by-comp"></div>
+            <div class="table-wrap comp-table-wrap">
+                <table class="comp-table">
+                    <thead><tr><th>Competition</th><th class="num">Entries</th><th>Participants</th><th></th></tr></thead>
+                    <tbody id="by-comp"></tbody>
+                </table>
+            </div>
         </article>
         <article class="panel wide">
             <h2>By local church</h2>
@@ -190,6 +195,6 @@
 <script src="config.js?v=13"></script>
 <script src="badge.js?v=14"></script>
 <script src="program.js?v=19"></script>
-<script src="admin.js?v=7"></script>
+<script src="admin.js?v=8"></script>
 </body>
 </html>
