@@ -3,11 +3,13 @@
 
 const $ = (id) => document.getElementById(id);
 const PW_KEY = 'bgyf2026_admin_pw';   // kept for this browser tab only (sessionStorage)
-const ROLES = ['Youth Delegate', 'Pastor', 'BGYF Officer', 'Worker', 'Church Member/Volunteer'];
+const ROLES = ['Youth Delegate', 'Bible Student 1st/2nd Year', 'Bible Student 3rd/4th Year', 'Pastor', 'BGYF Officer', 'Worker', 'Church Member/Volunteer'];
 const SAMPLE_PHOTOS = { Male: 'assets/avatar-male.jpg', Female: 'assets/avatar-female.jpg' };
 const TEAMS = ['Red', 'Blue', 'Yellow', 'Green'];
-const TEAM_ROLE = 'Youth Delegate';
-const FEE_ROLE = 'Youth Delegate';   // only this role pays the registration fee
+const TEAM_ROLES = ['Youth Delegate', 'Bible Student 1st/2nd Year'];   // keep the same as Code.gs
+const FEE_ROLES = ['Youth Delegate', 'Bible Student 1st/2nd Year'];
+const inTeams = (role) => TEAM_ROLES.includes(role);
+const paysFee = (role) => FEE_ROLES.includes(role);
 
 let DATA = null;
 let password = '';
@@ -36,7 +38,7 @@ function savePw(v) { try { if (v) sessionStorage.setItem(PW_KEY, v); else sessio
 function loadPw() { try { return sessionStorage.getItem(PW_KEY) || ''; } catch (e) { return ''; } }
 
 function payLabel(st, role) {
-    if (role && role !== FEE_ROLE && !st) return 'No fee';
+    if (role && !paysFee(role) && !st) return 'No fee';
     if (st === 'Verified') return 'Paid';
     if (st === 'Pending') return 'Pending';
     if (st === 'Rejected') return 'Rejected';
@@ -134,7 +136,7 @@ function render() {
     const R = DATA.registrants;
     const P = DATA.payments;
     const total = R.length;
-    const D = R.filter((r) => r.role === FEE_ROLE);   // only Youth Delegates pay the fee
+    const D = R.filter((r) => paysFee(r.role));   // only Youth Delegates and 1st/2nd-year Bible Students pay
     const payers = D.length;
     const paid = D.filter((r) => r.payment === 'Verified').length;
     const pending = D.filter((r) => r.payment === 'Pending').length;
@@ -150,7 +152,7 @@ function render() {
     const k = $('kpis');
     k.replaceChildren(
         kpi('Registrants', String(total), `${churches} church${churches === 1 ? '' : 'es'}`, 'lead'),
-        kpi('Paid', `${paid} / ${payers}`, `${pct(paid, payers)}% of Youth Delegates`, 'good'),
+        kpi('Paid', `${paid} / ${payers}`, `${pct(paid, payers)}% of those who pay`, 'good'),
         kpi('Pending verification', String(pending), pendingAmt ? `${peso(pendingAmt)} to check` : 'Nothing to check', pending ? 'warn' : ''),
         kpi('Not paid', String(payers - paid - pending), `${peso((payers - paid - pending) * DATA.fee)} expected` + (otc ? ` · ${otc} paying in cash` : '')),
         kpi('Collected', peso(collected), `${peso(collected - cash)} GCash · ${peso(cash)} cash`),
@@ -190,6 +192,7 @@ function render() {
     renderVerify();
     $('nav-pay').textContent = waitingPayments().length || '';
     $('nav-reg').textContent = R.length || '';
+    renderDoubles(R);
     renderDays(R);
     renderTeams();
     fillFilters(R);
@@ -198,7 +201,7 @@ function render() {
 
 // ---------- teams ----------
 function renderTeams() {
-    const dels = DATA.registrants.filter((r) => r.role === TEAM_ROLE);
+    const dels = DATA.registrants.filter((r) => inTeams(r.role));
     const none = dels.filter((r) => !r.team).length;
     const box = $('team-tiles');
     box.replaceChildren();
@@ -212,7 +215,7 @@ function renderTeams() {
         box.append(tile);
     });
     const spread = Math.max(...sizes) - Math.min(...sizes);
-    $('teams-note').textContent = `${dels.length} Youth Delegates · ${none ? `${none} without a team` : 'everyone has a team'}`
+    $('teams-note').textContent = `${dels.length} in teams (Youth Delegates and 1st/2nd-year Bible Students) · ${none ? `${none} without a team` : 'everyone has a team'}`
         + (dels.length - none && spread > 1 ? ` · team sizes differ by ${spread}` : '');
     $('assign-new').disabled = !none;
     $('assign-all').disabled = !dels.length;
@@ -239,7 +242,7 @@ async function teamOp(payload, btn, busyText, doneText) {
 
 $('assign-new').addEventListener('click', () => teamOp({ op: 'assign', mode: 'unassigned' }, $('assign-new'), 'Assigning…', 'Delegates without a team were added to the smallest teams.'));
 $('assign-all').addEventListener('click', () => {
-    if (!confirm('Reshuffle all teams? Every Youth Delegate gets a new team, including anyone you moved by hand.')) return;
+    if (!confirm('Reshuffle all teams? Every Youth Delegate and 1st/2nd-year Bible Student gets a new team, including anyone you moved by hand.')) return;
     teamOp({ op: 'assign', mode: 'all' }, $('assign-all'), 'Reshuffling…', 'All teams were reshuffled into equal sizes.');
 });
 $('teams-visible').addEventListener('change', (e) => {
@@ -378,10 +381,10 @@ function shown() {
         .filter((r) => !q || [r.full_name, r.reg_code, r.local_church, r.email].join(' ').toLowerCase().includes(q))
         .filter((r) => !role || r.role === role)
         .filter((r) => !church || r.local_church.trim() === church)
-        .filter((r) => !pay || (pay === 'none' ? r.role === FEE_ROLE && !r.payment : pay === 'nofee' ? r.role !== FEE_ROLE && !r.payment : r.payment === pay))
+        .filter((r) => !pay || (pay === 'none' ? paysFee(r.role) && !r.payment : pay === 'nofee' ? !paysFee(r.role) && !r.payment : r.payment === pay))
         .filter((r) => !photo || (photo === 'yes' ? r.has_photo : !r.has_photo))
         .filter((r) => !comp || (comp === '*' ? (r.competitions || []).length : (r.competitions || []).includes(comp)))
-        .filter((r) => !team || (team === 'none' ? r.role === TEAM_ROLE && !r.team : r.team === team))
+        .filter((r) => !team || (team === 'none' ? inTeams(r.role) && !r.team : r.team === team))
         .sort((a, b) => a.full_name.localeCompare(b.full_name));
 }
 
@@ -403,7 +406,7 @@ function renderTable() {
     list.forEach((r) => {
         const tr = el('tr');
         const cashPaid = r.payment === 'Verified' && /^CASH-/i.test(r.payment_ref || '');
-        const pay = el('span', 'pill ' + (r.payment === 'Verified' ? 'good' : r.payment === 'Pending' ? 'warn' : r.payment === 'Rejected' ? 'bad' : r.payment === 'Over the counter' ? 'otc' : r.role !== FEE_ROLE ? 'nofee' : 'muted'), payLabel(r.payment, r.role) + (cashPaid ? ' · cash' : ''));
+        const pay = el('span', 'pill ' + (r.payment === 'Verified' ? 'good' : r.payment === 'Pending' ? 'warn' : r.payment === 'Rejected' ? 'bad' : r.payment === 'Over the counter' ? 'otc' : !paysFee(r.role) ? 'nofee' : 'muted'), payLabel(r.payment, r.role) + (cashPaid ? ' · cash' : ''));
         const ph = el('span', 'pill ' + (r.has_photo ? 'good' : 'muted'), r.has_photo ? 'Yes' : 'No');
         const btn = el('button', 'linkbtn', 'Badge');
         btn.type = 'button';
@@ -412,7 +415,7 @@ function renderTable() {
         btn.addEventListener('click', () => oneBadge(r, btn));
         [r.reg_code, r.full_name, r.local_church, r.role].forEach((v, i) => tr.append(el('td', i === 0 ? 'mono' : '', String(v))));
         const tdTeam = el('td');
-        if (r.role === TEAM_ROLE) {
+        if (inTeams(r.role)) {
             const sel = el('select', 'team-select' + (r.team ? ' team-' + r.team.toLowerCase() : ''));
             sel.setAttribute('aria-label', `Team for ${r.full_name}`);
             sel.add(new Option('No team', ''));
@@ -574,8 +577,124 @@ async function viewReceipt(p, btn) {
     }
 }
 
+// ---------- possible double registrations ----------
+// Registration already blocks the exact same name + church, so this looks for near misses.
+const DUP_KEY = 'bgyf2026_not_doubles';   // groups marked "Not a double" (this browser only)
+function loadNotDup() { try { return new Set(JSON.parse(localStorage.getItem(DUP_KEY) || '[]')); } catch (e) { return new Set(); } }
+function saveNotDup(set) { try { localStorage.setItem(DUP_KEY, JSON.stringify([...set])); } catch (e) {} }
+
+/** Name words, lowercased, without accents, punctuation or titles. */
+function nameWords(name) {
+    return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[.,'’\-_()]/g, ' ').split(/\s+/).filter(Boolean)
+        .filter((w) => !['jr', 'sr', 'ii', 'iii', 'iv', 'ptr', 'pastor', 'bro', 'sis', 'mr', 'ms', 'mrs'].includes(w));
+}
+const churchKey = (c) => String(c || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function editDistance(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = cur;
+    }
+    return prev[b.length];
+}
+/** Why two registrations may be one person, or '' if they look different. */
+function dupReason(a, b) {
+    const wa = nameWords(a.full_name), wb = nameWords(b.full_name);
+    if (!wa.length || !wb.length) return '';
+    const sameChurch = churchKey(a.local_church) === churchKey(b.local_church);
+    const full = (w) => w.filter((x) => x.length > 1);               // drop middle initials
+    const sorted = (w) => full(w).slice().sort().join(' ');
+    const where = sameChurch ? 'same church' : 'different churches';
+    if (wa.join('') === wb.join('')) return `Same name, ${where}`;
+    if (sorted(wa) === sorted(wb)) return `Same name (different order or initials), ${where}`;
+    const fa = full(wa), fb = full(wb);
+    const firstLast = fa.length >= 2 && fb.length >= 2 && fa[0] === fb[0] && fa[fa.length - 1] === fb[fb.length - 1];
+    if (firstLast) return `Same first and last name, ${where}`;
+    const ca = fa.join(''), cb = fb.join('');
+    if (sameChurch && ca.length >= 8 && editDistance(ca, cb) <= (ca.length >= 14 ? 2 : 1)) return 'Very similar name, same church';
+    if (sameChurch && a.email && a.email.toLowerCase() === String(b.email || '').toLowerCase() && a.age === b.age && a.sex === b.sex && fa[0] === fb[0])
+        return 'Same first name, email, age and gender, same church';
+    return '';
+}
+function findDoubles(R) {
+    const parent = R.map((_, i) => i);
+    const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+    const reasons = new Map();
+    for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+        const why = dupReason(R[i], R[j]);
+        if (!why) continue;
+        const a = find(i), b = find(j);
+        if (a !== b) parent[b] = a;
+        const k = find(i);
+        reasons.set(k, new Set([...(reasons.get(a) || []), ...(reasons.get(b) || []), why]));
+    }
+    const groups = new Map();
+    R.forEach((r, i) => { const k = find(i); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+    return [...groups.entries()].filter(([, m]) => m.length > 1).map(([k, members]) => ({
+        members: members.sort((x, y) => String(x.registered_at).localeCompare(String(y.registered_at))),
+        reasons: [...(reasons.get(k) || [])],
+        key: members.map((m) => m.reg_code).sort().join('+'),
+    }));
+}
+function renderDoubles(R) {
+    const notDup = loadNotDup();
+    const all = findDoubles(R);
+    const groups = all.filter((g) => !notDup.has(g.key));
+    const hidden = all.length - groups.length;
+    $('nav-dup').textContent = groups.length || '';
+    $('dup-note').textContent = groups.length
+        ? `${groups.length} group${groups.length === 1 ? '' : 's'} to check (${groups.reduce((a, g) => a + g.members.length, 0)} registrations)`
+        : 'No possible doubles found.';
+    const reset = $('dup-reset');
+    reset.hidden = !hidden;
+    reset.textContent = `Show ${hidden} group${hidden === 1 ? '' : 's'} marked "Not a double"`;
+    reset.onclick = () => { const s = loadNotDup(); all.forEach((g) => s.delete(g.key)); saveNotDup(s); renderDoubles(DATA.registrants); };
+
+    const list = $('dup-list');
+    list.replaceChildren();
+    groups.forEach((g) => {
+        const card = el('div', 'dup-group');
+        const head = el('div', 'dup-head');
+        const why = el('div', 'dup-why');
+        g.reasons.forEach((x) => why.append(el('span', 'pill warn', x)));
+        const ok = el('button', 'mini undo', 'Not a double');
+        ok.type = 'button';
+        ok.title = 'They are different people. Hide this group.';
+        ok.addEventListener('click', () => { const s = loadNotDup(); s.add(g.key); saveNotDup(s); renderDoubles(DATA.registrants); });
+        head.append(why, ok);
+        const wrap = el('div', 'table-wrap');
+        const t = el('table', 'dup-table');
+        t.innerHTML = '<thead><tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Age · Gender</th><th>Email</th><th>Registered</th><th>Payment</th><th>Photo</th><th></th></tr></thead>';
+        const tb = el('tbody');
+        g.members.forEach((r) => {
+            const tr = el('tr');
+            const d = new Date(r.registered_at);
+            const when = isNaN(d) ? '' : d.toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+            [[r.reg_code, 'mono'], [r.full_name, ''], [r.local_church, ''], [r.role, ''], [`${r.age || '?'} · ${r.sex || '?'}`, ''], [r.email || '—', 'dim'], [when, 'dim']]
+                .forEach(([v, c]) => tr.append(el('td', c, String(v))));
+            const payTd = el('td');
+            payTd.append(el('span', 'pill ' + (r.payment === 'Verified' ? 'good' : r.payment === 'Pending' ? 'warn' : r.payment === 'Rejected' ? 'bad' : r.payment === 'Over the counter' ? 'otc' : !paysFee(r.role) ? 'nofee' : 'muted'), payLabel(r.payment, r.role)));
+            tr.append(payTd, el('td', r.has_photo ? 'good-text' : 'dim', r.has_photo ? 'Yes' : 'No'));
+            const act = el('td');
+            const del = el('button', 'mini reject', 'Delete');
+            del.type = 'button';
+            del.addEventListener('click', () => deleteRegistrant(r, del, 'dup-status'));
+            act.append(del);
+            tr.append(act);
+            tb.append(tr);
+        });
+        t.append(tb);
+        wrap.append(t);
+        card.append(head, wrap);
+        list.append(card);
+    });
+}
+
 // ---------- delete a registrant ----------
-async function deleteRegistrant(r, btn) {
+async function deleteRegistrant(r, btn, statusId = 'cash-status') {
     const paid = r.payment === 'Verified' ? '\n\nThey have a VERIFIED payment. Their payment record stays in the Payments tab; refund them separately if needed.'
         : r.payment === 'Pending' ? '\n\nThey have a GCash payment waiting for verification. It stays in the Payments tab with a note.' : '';
     if (!confirm(`Delete ${r.full_name} (${r.reg_code}, ${r.local_church})?\n\nThis removes them from the Sheet and moves their ID photo to Drive's trash. They will no longer be able to log in. This cannot be undone here.${paid}`)) return;
@@ -587,17 +706,17 @@ async function deleteRegistrant(r, btn) {
         DATA = Object.assign(DATA, out);
         photoCache.delete(r.reg_code);
         render();
-        $('cash-status').textContent = `${out.deleted.full_name} (${out.deleted.reg_code}) was deleted.`;
+        $(statusId).textContent = `${out.deleted.full_name} (${out.deleted.reg_code}) was deleted.`;
     } catch (err) {
         btn.disabled = false;
         btn.textContent = 'Delete';
-        $('cash-status').textContent = err.message && err.message !== 'failed' ? err.message : 'Could not delete. Check your internet connection and try again.';
+        $(statusId).textContent = err.message && err.message !== 'failed' ? err.message : 'Could not delete. Check your internet connection and try again.';
     }
 }
 
 // ---------- cash paid over the counter ----------
 function canMarkCash(r) {
-    if (r.role !== FEE_ROLE) return false;   // only Youth Delegates pay the fee
+    if (!paysFee(r.role)) return false;   // only Youth Delegates and 1st/2nd-year Bible Students pay
     return !r.payment || r.payment === 'Over the counter' || r.payment === 'Rejected';
 }
 

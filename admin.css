@@ -358,3 +358,17 @@ td .linkbtn.del-btn:disabled { color: var(--muted); cursor: wait; }
 .list-panel .row-acts { flex-direction: column; align-items: flex-end; gap: 2px; }
 .list-panel .team-select { min-width: 96px; }
 .verify-table td:nth-child(4) { min-width: 220px; }
+
+/* ---------- possible double registrations ---------- */
+.dup-help { margin: 4px 0 12px; }
+.dup-group { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 10px 12px; margin-bottom: 10px; }
+.dup-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.dup-why { display: flex; flex-wrap: wrap; gap: 6px; }
+.dup-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.dup-table th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dup-table td { padding: 6px 8px; border-bottom: 1px solid rgba(28, 28, 28, .06); vertical-align: middle; }
+.dup-table tr:last-child td { border-bottom: 0; }
+.dup-table td.dim { color: var(--muted); }
+.dup-table td.good-text { color: #1f6b43; font-weight: 700; }
+.dup-table td:nth-child(2) { font-weight: 700; }
+.linkish { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; }

@@ -2,9 +2,11 @@
 // 2.25 x 3.5 in at 300 dpi = 675 x 1050 px, drawn in the browser.
 const BADGE_W = 675;
 const BADGE_H = 1050;
-// Role bands avoid red, blue, yellow and green: those are the Youth Delegate team colours.
+// Role bands avoid red, blue, yellow and green: those are the team colours.
 const ROLE_COLORS = {
     'Youth Delegate': ['#ee7a22', '#1c1c1c'],
+    'Bible Student 1st/2nd Year': ['#a3267a', '#f6f1dd'],
+    'Bible Student 3rd/4th Year': ['#3a3f6b', '#f6f1dd'],
     'Pastor': ['#1c1c1c', '#f6cb4c'],
     'BGYF Officer': ['#6a3d9a', '#f6f1dd'],
     'Worker': ['#7a4a1f', '#f6f1dd'],

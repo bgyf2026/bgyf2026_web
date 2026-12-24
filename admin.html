@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="admin.css?v=11">
+<link rel="stylesheet" href="admin.css?v=12">
 </head>
 <body class="admin">
 
@@ -50,6 +50,7 @@
         <a href="#sec-overview">Overview</a>
         <a href="#sec-payments">Payments <span class="nav-count" id="nav-pay"></span></a>
         <a href="#sec-registrants">Registrants <span class="nav-count muted" id="nav-reg"></span></a>
+        <a href="#sec-doubles">Doubles <span class="nav-count" id="nav-dup"></span></a>
         <a href="#sec-teams">Teams</a>
         <a href="#sec-competitions">Competitions</a>
         <a href="#sec-stats">Statistics</a>
@@ -79,6 +80,21 @@
         </section>
     </section>
 
+    <!-- 2b. POSSIBLE DOUBLE REGISTRATIONS -->
+    <section class="adm-section" id="sec-doubles" aria-labelledby="sec-doubles-h">
+        <h2 class="sec-title" id="sec-doubles-h">Possible double registrations</h2>
+        <section class="panel dup-panel" aria-labelledby="dup-h">
+            <div class="list-head">
+                <h2 id="dup-h">Registrations that may be the same person</h2>
+                <p class="panel-note" id="dup-note"></p>
+            </div>
+            <p class="panel-note dup-help">Found by comparing names: spelling, spacing, accents, name order, middle initials, small typos, and the same name under another church. Check with the person or their church. Keep the entry that has the payment or photo, and <b>Delete</b> the other. Press <b>Not a double</b> if they are different people.</p>
+            <div id="dup-list"></div>
+            <p class="panel-note"><button type="button" class="linkish" id="dup-reset" hidden></button></p>
+            <p class="bulk-status" id="dup-status" aria-live="polite"></p>
+        </section>
+    </section>
+
     <!-- 3. REGISTRANTS: the working list (cash, badges, teams, delete) -->
     <section class="adm-section" id="sec-registrants" aria-labelledby="sec-registrants-h">
         <h2 class="sec-title" id="sec-registrants-h">Registrants</h2>
@@ -97,7 +113,7 @@
                     <option value="Verified">Paid</option>
                     <option value="Pending">Pending verification</option>
                     <option value="Over the counter">Paying over the counter</option>
-                    <option value="none">Not paid (Youth Delegates)</option>
+                    <option value="none">Not paid (those who pay)</option>
                     <option value="nofee">No fee (other roles)</option>
                     <option value="Rejected">Rejected</option>
                 </select>
@@ -107,7 +123,7 @@
                     <option value="Blue">Blue team</option>
                     <option value="Yellow">Yellow team</option>
                     <option value="Green">Green team</option>
-                    <option value="none">Youth Delegates without a team</option>
+                    <option value="none">In-team roles without a team</option>
                 </select>
                 <select id="f-comp" aria-label="Competition"><option value="">All, any or no competition</option></select>
                 <select id="f-photo" aria-label="Photo">
@@ -141,7 +157,7 @@
             <div class="table-wrap">
                 <table>
                     <thead>
-                        <tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th>Age</th><th>Sex</th><th>Photo</th><th>Payment</th><th></th></tr>
+                        <tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th>Age</th><th>Gender</th><th>Photo</th><th>Payment</th><th></th></tr>
                     </thead>
                     <tbody id="rows"></tbody>
                 </table>
@@ -154,7 +170,7 @@
         <h2 class="sec-title" id="sec-teams-h">Teams</h2>
         <section class="panel teams-panel" aria-labelledby="teams-h">
             <div class="list-head">
-                <h2 id="teams-h">Youth Delegate teams</h2>
+                <h2 id="teams-h">Teams: Youth Delegates and 1st/2nd-year Bible Students</h2>
                 <p class="panel-note" id="teams-note"></p>
             </div>
             <div class="team-tiles" id="team-tiles"></div>
@@ -200,11 +216,11 @@
             <div class="bars" id="by-age"></div>
         </article>
         <article class="panel">
-            <h2>By sex</h2>
+            <h2>By gender</h2>
             <div class="bars" id="by-sex"></div>
         </article>
         <article class="panel pay-panel">
-            <h2>Payment (Youth Delegates)</h2>
+            <h2>Payment (those who pay the fee)</h2>
             <div class="bars" id="by-pay"></div>
             <p class="panel-note" id="pay-note"></p>
         </article>
@@ -237,8 +253,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="config.js?v=13"></script>
-<script src="badge.js?v=14"></script>
+<script src="badge.js?v=15"></script>
 <script src="program.js?v=20"></script>
-<script src="admin.js?v=10"></script>
+<script src="admin.js?v=11"></script>
 </body>
 </html>
