@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="admin.css?v=12">
+<link rel="stylesheet" href="admin.css?v=13">
 </head>
 <body class="admin">
 
@@ -80,28 +80,13 @@
         </section>
     </section>
 
-    <!-- 2b. POSSIBLE DOUBLE REGISTRATIONS -->
-    <section class="adm-section" id="sec-doubles" aria-labelledby="sec-doubles-h">
-        <h2 class="sec-title" id="sec-doubles-h">Possible double registrations</h2>
-        <section class="panel dup-panel" aria-labelledby="dup-h">
-            <div class="list-head">
-                <h2 id="dup-h">Registrations that may be the same person</h2>
-                <p class="panel-note" id="dup-note"></p>
-            </div>
-            <p class="panel-note dup-help">Found by comparing names: spelling, spacing, accents, name order, middle initials, small typos, and the same name under another church. Check with the person or their church. Keep the entry that has the payment or photo, and <b>Delete</b> the other. Press <b>Not a double</b> if they are different people.</p>
-            <div id="dup-list"></div>
-            <p class="panel-note"><button type="button" class="linkish" id="dup-reset" hidden></button></p>
-            <p class="bulk-status" id="dup-status" aria-live="polite"></p>
-        </section>
-    </section>
-
     <!-- 3. REGISTRANTS: the working list (cash, badges, teams, delete) -->
     <section class="adm-section" id="sec-registrants" aria-labelledby="sec-registrants-h">
         <h2 class="sec-title" id="sec-registrants-h">Registrants</h2>
         <section class="panel list-panel" aria-labelledby="list-h">
             <div class="list-head">
                 <h2 id="list-h">Registrants</h2>
-                <p class="panel-note" id="list-count"></p>
+                <p class="panel-note"><span id="list-count"></span> · <span id="printed-note"></span></p>
             </div>
 
             <div class="filters">
@@ -131,6 +116,11 @@
                     <option value="yes">With photo</option>
                     <option value="no">No photo</option>
                 </select>
+                <select id="f-printed" aria-label="ID printed">
+                    <option value="">Printed or not</option>
+                    <option value="yes">ID printed</option>
+                    <option value="no">ID not printed</option>
+                </select>
             </div>
 
             <div class="cash-bar">
@@ -157,11 +147,26 @@
             <div class="table-wrap">
                 <table>
                     <thead>
-                        <tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th>Age</th><th>Gender</th><th>Photo</th><th>Payment</th><th></th></tr>
+                        <tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th>Age</th><th>Gender</th><th>Photo</th><th title="Tick when this person's ID badge has been printed">ID printed</th><th>Payment</th><th></th></tr>
                     </thead>
                     <tbody id="rows"></tbody>
                 </table>
             </div>
+        </section>
+    </section>
+
+    <!-- 3b. POSSIBLE DOUBLE REGISTRATIONS -->
+    <section class="adm-section" id="sec-doubles" aria-labelledby="sec-doubles-h">
+        <h2 class="sec-title" id="sec-doubles-h">Possible double registrations</h2>
+        <section class="panel dup-panel" aria-labelledby="dup-h">
+            <div class="list-head">
+                <h2 id="dup-h">Registrations that may be the same person</h2>
+                <p class="panel-note" id="dup-note"></p>
+            </div>
+            <p class="panel-note dup-help">Found by comparing names: spelling, spacing, accents, name order, middle initials, small typos, and the same name under another church. Check with the person or their church. Keep the entry that has the payment or photo, and <b>Delete</b> the other. Press <b>Not a double</b> if they are different people.</p>
+            <div id="dup-list"></div>
+            <p class="panel-note"><button type="button" class="linkish" id="dup-reset" hidden></button></p>
+            <p class="bulk-status" id="dup-status" aria-live="polite"></p>
         </section>
     </section>
 
@@ -254,7 +259,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="config.js?v=13"></script>
 <script src="badge.js?v=15"></script>
-<script src="program.js?v=20"></script>
-<script src="admin.js?v=11"></script>
+<script src="program.js?v=23"></script>
+<script src="admin.js?v=12"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 
 const PROGRAM_UPDATED = 'Updated program as of November 30, 2026';
 
-const VESPER = (speaker, leader, call, prayer, hymn, special, text, offNum, offPrayer, closing) => [
+const VESPER = (speaker, leader, call, prayer, hymn, special, text, offNum, offPrayer, closing, message = speaker) => [
     'Speaker: ' + speaker,
     'Leader: ' + leader,
     'Prelude',
@@ -16,7 +16,7 @@ const VESPER = (speaker, leader, call, prayer, hymn, special, text, offNum, offP
     'Opening Prayer: ' + prayer,
     'Opening Hymn: ' + hymn,
     'Special Number: ' + special,
-    'Message: ' + speaker,
+    'Message: ' + message,
     "Giver's Text: " + text,
     'Offertory Number: ' + offNum,
     'Offertory Prayer: ' + offPrayer,
@@ -35,7 +35,7 @@ const PROGRAM = [
             { time: '6:45 PM', title: 'Praise and Worship', by: 'Daraga Grace Gospel Church of Christ' },
             {
                 time: '7:00 PM', title: 'Vesper', by: 'Ptr. Marcelino Marfil',
-                details: VESPER('Ptr. Marcelino Marfil', 'James Orly Longakit', 'Psalms 100:1-5', 'Ptr. Joel Bruzo',
+                details: VESPER('Ptr. Marcelino Marfil', 'S/P James Orly Longakit', 'Psalms 100:1-5', 'Ptr. Joel Bruzo',
                     'Living for Jesus', 'BGYO Officers', '1 Corinthians 9:6-10',
                     'Ligao Grace Gospel Church of Christ', 'Rev. Sonjhail Deguiñon', 'I am Thine O Lord'),
             },
@@ -59,7 +59,7 @@ const PROGRAM = [
             { time: '6:30 AM', title: 'Personal Preparation and Breakfast' },
             { time: '7:30 AM', title: 'Praise and Worship', by: 'Guinobatan Grace Gospel Church of Christ' },
             {
-                time: '8:00 AM', title: 'Lecture 1: Doctrine (Total Depravity)',
+                time: '8:00 AM', title: 'Lecture: Doctrine (Total Depravity)',
                 details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Anthony Cal', 'Ages 16–18: Ptr. Bhren Banac', 'Ages 19 and up: Ptr. Elmer Rosero'] }],
             },
             { time: '9:00 AM', title: 'Snacks' },
@@ -73,10 +73,10 @@ const PROGRAM = [
             { time: '6:00 PM', title: 'Dinner' },
             { time: '6:45 PM', title: 'Praise and Worship', by: 'Jovellar Grace Gospel Church of Christ' },
             {
-                time: '7:00 PM', title: 'Vesper', by: 'Ptr. Jose Condrillon',
-                details: VESPER('Ptr. Jose Condrillon', 'Mark Taduran', 'Psalms 95:1-6', 'Ptr. Bhren Banac',
+                time: '7:00 PM', title: 'Vesper', by: 'Ptr. Bhren Banac',
+                details: VESPER('Ptr. Bhren Banac', 'S/P Mark Taduran', 'Psalms 95:1-6', 'Ptr. Bhren Banac',
                     'I Surrender All', 'Tabaco Grace Gospel Church of Christ', 'Malachi 3:10',
-                    'Bonbon Grace Gospel Church of Christ', 'Ptr. Anthony Cal', 'I am Resolved'),
+                    'Bonbon Grace Gospel Church of Christ', 'Ptr. Anthony Cal', 'I am Resolved', 'Ptr. Jose Condrillon'),
             },
             { time: '8:00 PM', title: 'Singing Contest', by: 'Solo, Duet, Trio' },
             { time: '9:30 PM', title: 'Announcements' },
@@ -91,13 +91,13 @@ const PROGRAM = [
             { time: '6:30 AM', title: 'Personal Preparation and Breakfast' },
             { time: '7:30 AM', title: 'Praise and Worship', by: 'Mampirao Grace Gospel Church of Christ' },
             {
-                time: '8:00 AM', title: 'Lecture 3: Being Part of the Body of Christ',
-                details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Vasquez', 'Ages 16–18: Ptr. Bitadora', 'Ages 19 and up: Ptr. Josue Taduran'] }],
+                time: '8:00 AM', title: 'Lecture: Being Part of the Body of Christ',
+                details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Arnulfo Vasquez', 'Ages 16–18: Ptr. Rey Bitadora', 'Ages 19 and up: Ptr. Josue Taduran'] }],
             },
             { time: '9:00 AM', title: 'Snacks' },
             {
-                time: '9:30 AM', title: 'Lecture 2: Salvation',
-                details: [{ label: 'Lecturers', items: ['Ptr. Ian Rosales', 'Ptr. Kenneth Rosero', 'Ptr. Levi Seva'] }],
+                time: '9:30 AM', title: 'Lecture: Salvation',
+                details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Ian Rosales', 'Ages 16–18: Ptr. Kenneth Rosero', 'Ages 19 and up: Ptr. Levi Seva'] }],
             },
             { time: '10:30 AM', title: 'Bible Games & Team Games' },
             { time: '11:30 AM', title: 'Lunch and Siesta' },
@@ -115,8 +115,8 @@ const PROGRAM = [
             },
             { time: '8:00 PM', title: 'Bible Quiz, Memory Verse and Choir' },
             { time: '9:00 PM', title: 'Drama' },
-            { time: '9:15 PM', title: 'Recommitment Night', highlight: true },
-            { time: '10:30 PM', title: 'Sit Beside and Fellowship' },
+            { time: '10:00 PM', title: 'Recommitment Night', highlight: true },
+            { time: '11:00 PM', title: 'Sit Beside and Fellowship' },
             { time: '12:00 AM', title: 'Lights Off' },
         ],
     },
@@ -131,7 +131,7 @@ const PROGRAM = [
                 time: '8:30 AM', title: 'Divine Service', by: 'Rev. Sonjhail Deguiñon',
                 details: [
                     'Speaker: Rev. Sonjhail Deguiñon',
-                    'Leader: SP. Hener Mahinay',
+                    'Leader: S/P Hener Mahinay',
                     'Prelude',
                     'Call to Worship: John 4:23-24',
                     'Opening Prayer: Ptr. Kenneth Rosero',

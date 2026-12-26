@@ -193,6 +193,7 @@ function render() {
     $('nav-pay').textContent = waitingPayments().length || '';
     $('nav-reg').textContent = R.length || '';
     renderDoubles(R);
+    updatePrintedCount();
     renderDays(R);
     renderTeams();
     fillFilters(R);
@@ -377,12 +378,14 @@ function shown() {
     const photo = $('f-photo').value;
     const team = $('f-team').value;
     const comp = $('f-comp').value;
+    const printed = $('f-printed').value;
     return DATA.registrants
         .filter((r) => !q || [r.full_name, r.reg_code, r.local_church, r.email].join(' ').toLowerCase().includes(q))
         .filter((r) => !role || r.role === role)
         .filter((r) => !church || r.local_church.trim() === church)
         .filter((r) => !pay || (pay === 'none' ? paysFee(r.role) && !r.payment : pay === 'nofee' ? !paysFee(r.role) && !r.payment : r.payment === pay))
         .filter((r) => !photo || (photo === 'yes' ? r.has_photo : !r.has_photo))
+        .filter((r) => !printed || (printed === 'yes' ? r.id_printed : !r.id_printed))
         .filter((r) => !comp || (comp === '*' ? (r.competitions || []).length : (r.competitions || []).includes(comp)))
         .filter((r) => !team || (team === 'none' ? inTeams(r.role) && !r.team : r.team === team))
         .sort((a, b) => a.full_name.localeCompare(b.full_name));
@@ -399,7 +402,7 @@ function renderTable() {
     if (!list.length) {
         const tr = el('tr');
         const td = el('td', 'empty', 'No registrants match these filters.');
-        td.colSpan = 10;
+        td.colSpan = 11;
         tr.append(td);
         body.append(tr);
     }
@@ -431,6 +434,16 @@ function renderTable() {
         const tdPh = el('td');
         tdPh.append(ph);
         tr.append(tdPh);
+        const tdPr = el('td', 'printed-cell');
+        const chk = el('input');
+        chk.type = 'checkbox';
+        chk.className = 'printed-check';
+        chk.checked = !!r.id_printed;
+        chk.setAttribute('aria-label', `ID printed for ${r.full_name}`);
+        chk.title = 'Tick when this ID badge has been printed';
+        chk.addEventListener('change', () => setPrinted(r, chk));
+        tdPr.append(chk);
+        tr.append(tdPr);
         const tdPay = el('td');
         const payBox = el('div', 'pay-cell');   // flex lives inside the cell, so the <td> stays a normal table cell
         tdPay.append(payBox);
@@ -575,6 +588,29 @@ async function viewReceipt(p, btn) {
         btn.disabled = false;
         btn.textContent = 'View';
     }
+}
+
+// ---------- ID printed (ticked by hand) ----------
+async function setPrinted(r, chk) {
+    const want = chk.checked;
+    chk.disabled = true;
+    try {
+        const out = await api({ op: 'printed', reg_code: r.reg_code, printed: want });
+        if (!out.ok) throw new Error(out.error || 'failed');
+        r.id_printed = out.id_printed;
+        $('cash-status').textContent = `${r.full_name}: ID ${want ? 'marked as printed' : 'marked as not printed'}.`;
+        updatePrintedCount();
+        if ($('f-printed').value) renderTable();
+    } catch (err) {
+        chk.checked = !want;
+        $('cash-status').textContent = err.message && err.message !== 'failed' ? err.message : 'Could not save. Check your internet connection and try again.';
+    } finally {
+        chk.disabled = false;
+    }
+}
+function updatePrintedCount() {
+    const n = DATA.registrants.filter((r) => r.id_printed).length;
+    $('printed-note').textContent = `${n} of ${DATA.registrants.length} IDs printed`;
 }
 
 // ---------- possible double registrations ----------
@@ -755,7 +791,7 @@ $('cash-all').addEventListener('click', () => {
     markCash(list, $('cash-all'));
 });
 
-['f-q', 'f-role', 'f-church', 'f-pay', 'f-team', 'f-comp', 'f-photo'].forEach((id) => $(id).addEventListener('input', renderTable));
+['f-q', 'f-role', 'f-church', 'f-pay', 'f-team', 'f-comp', 'f-photo', 'f-printed'].forEach((id) => $(id).addEventListener('input', renderTable));
 $('use-sample').addEventListener('change', renderTable);
 
 // ---------- badges ----------

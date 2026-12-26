@@ -372,3 +372,8 @@ td .linkbtn.del-btn:disabled { color: var(--muted); cursor: wait; }
 .dup-table td.good-text { color: #1f6b43; font-weight: 700; }
 .dup-table td:nth-child(2) { font-weight: 700; }
 .linkish { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* ID printed checkbox */
+.printed-cell { text-align: center; }
+.printed-check { width: 18px; height: 18px; accent-color: #1f6b43; cursor: pointer; vertical-align: middle; }
+.printed-check:disabled { cursor: wait; opacity: .6; }
