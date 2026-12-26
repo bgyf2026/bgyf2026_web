@@ -1,7 +1,9 @@
 // ================= EVENT BADGE (shared by index.html and admin.html) =================
-// 2.25 x 3.5 in at 300 dpi = 675 x 1050 px, drawn in the browser.
-const BADGE_W = 675;
-const BADGE_H = 1050;
+// 8.5 x 11 cm at 300 dpi = 1004 x 1299 px, drawn in the browser.
+// The layout is drawn on a 1050-unit-tall grid and scaled up to fit.
+const BADGE_W = 1004;
+const BADGE_H = 1299;
+const BADGE_CM = [8.5, 11];
 // Role bands avoid red, blue, yellow and green: those are the team colours.
 const ROLE_COLORS = {
     'Youth Delegate': ['#ee7a22', '#1c1c1c'],
@@ -62,12 +64,15 @@ function drawBadge(r, photo) {
     c.width = BADGE_W;
     c.height = BADGE_H;
     const ctx = c.getContext('2d');
-    const W = BADGE_W;
+    const H = 1050;                      // layout units, top to bottom
+    const K = BADGE_H / H;
+    ctx.scale(K, K);
+    const W = BADGE_W / K;               // about 812 layout units wide
     const cx = W / 2;
 
     // card
     ctx.fillStyle = '#f6f1dd';
-    ctx.fillRect(0, 0, W, BADGE_H);
+    ctx.fillRect(0, 0, W, H);
 
     // header: sunset gradient + halftone dots, like the poster
     const HEAD = 430;
@@ -169,7 +174,7 @@ function drawBadge(r, photo) {
 
     // road strip with the registration no.
     ctx.fillStyle = '#1c1c1c';
-    ctx.fillRect(0, BAND + 76, W, BADGE_H - BAND - 76);
+    ctx.fillRect(0, BAND + 76, W, H - BAND - 76);
     ctx.fillStyle = '#f6f1dd';
     ctx.font = '600 18px Outfit, system-ui, sans-serif';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
@@ -178,7 +183,7 @@ function drawBadge(r, photo) {
     ctx.font = '700 38px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(String(r.reg_code), cx + 60, BAND + 125);
     ctx.fillStyle = 'rgba(246, 241, 221, 0.6)';
-    for (let x = 18; x < W; x += 44) ctx.fillRect(x, BADGE_H - 14, 26, 4);   // lane markings
+    for (let x = 18; x < W; x += 44) ctx.fillRect(x, H - 14, 26, 4);   // lane markings
 
     return c;
 }

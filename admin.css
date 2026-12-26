@@ -152,7 +152,7 @@ td .linkbtn:disabled { color: var(--line); cursor: not-allowed; }
 .modal[hidden] { display: none; }
 .modal-card { display: grid; gap: 14px; justify-items: center; width: min(360px, 100%); padding: 20px; border-radius: 16px; background: var(--cream); }
 .modal-card h2 { margin: 0; }
-.modal-card img { width: 100%; max-width: 280px; height: auto; aspect-ratio: 675 / 1050; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.modal-card img { width: 100%; max-width: 280px; height: auto; aspect-ratio: 1004 / 1299; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
 .modal-btns { display: flex; gap: 8px; }
 .modal-btns .btn { text-decoration: none; }
 
@@ -165,7 +165,7 @@ td .linkbtn:disabled { color: var(--line); cursor: not-allowed; }
     .bulk { grid-template-columns: 1fr; }
 }
 
-/* print sheet: 9 badges (3 x 3) per A4 page at true size, 2.25 x 3.5 in */
+/* print sheet: 4 badges (2 x 2) per A4 page at true size, 8.5 x 11 cm */
 @media print {
     @page { size: A4; margin: 8mm; }
     body.admin { background: #fff !important; padding: 0; }
@@ -173,14 +173,14 @@ td .linkbtn:disabled { color: var(--line); cursor: not-allowed; }
     #print-sheet { display: block; }
     .print-page {
         display: grid;
-        grid-template-columns: repeat(3, 2.25in);
-        grid-auto-rows: 3.5in;
-        gap: 0.12in;
+        grid-template-columns: repeat(2, 85mm);
+        grid-auto-rows: 110mm;
+        gap: 6mm;
         justify-content: center;
         break-after: page;
     }
     .print-page:last-child { break-after: auto; }
-    .print-page img { width: 2.25in; height: 3.5in; display: block; outline: 0.5pt dashed #bbb; }
+    .print-page img { width: 85mm; height: 110mm; display: block; outline: 0.5pt dashed #bbb; }
 }
 .bars + .panel-note { margin: 12px 0 0; }
 

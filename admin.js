@@ -941,7 +941,7 @@ $('print-btn').addEventListener('click', async () => {
         urls.sort((a, b) => a.name.localeCompare(b.name));
         let page = null;
         urls.forEach((u, i) => {
-            if (i % 9 === 0) { page = el('div', 'print-page'); sheet.append(page); }
+            if (i % 4 === 0) { page = el('div', 'print-page'); sheet.append(page); }
             const im = el('img');
             im.src = u.url;
             im.alt = '';
