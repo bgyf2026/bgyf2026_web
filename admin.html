@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="admin.css?v=14">
+<link rel="stylesheet" href="admin.css?v=15">
 </head>
 <body class="admin">
 
@@ -86,7 +86,7 @@
         <section class="panel list-panel" aria-labelledby="list-h">
             <div class="list-head">
                 <h2 id="list-h">Registrants</h2>
-                <p class="panel-note"><span id="list-count"></span> · <span id="printed-note"></span></p>
+                <p class="panel-note"><span id="list-count"></span> · <span id="printed-note"></span> · <span id="attend-note"></span></p>
             </div>
 
             <div class="filters">
@@ -121,6 +121,11 @@
                     <option value="yes">ID printed</option>
                     <option value="no">ID not printed</option>
                 </select>
+                <select id="f-attend" aria-label="Attendance">
+                    <option value="">Attended or not</option>
+                    <option value="yes">Attended</option>
+                    <option value="no">Not yet arrived</option>
+                </select>
             </div>
 
             <div class="cash-bar">
@@ -134,12 +139,15 @@
 
             <div class="bulk">
                 <div>
-                    <b>Badges for the registrants shown below</b>
+                    <b id="bulk-title">Badges for the registrants shown below</b>
+                    <span class="panel-note bulk-sub" id="bulk-sub"></span>
                     <label class="check"><input type="checkbox" id="use-sample"> Include people without a photo (uses the sample photo)</label>
                 </div>
                 <div class="bulk-btns">
                     <button class="btn small-btn" type="button" id="zip-btn">Download all as ZIP</button>
                     <button class="btn ghost small-btn" type="button" id="print-btn">Print sheet (4 per page)</button>
+                    <button class="btn ghost small-btn" type="button" id="sel-printed" hidden>Mark selected as printed</button>
+                    <button class="btn ghost small-btn" type="button" id="sel-clear" hidden>Clear selection</button>
                 </div>
                 <p class="bulk-status" id="bulk-status" aria-live="polite"></p>
             </div>
@@ -147,7 +155,7 @@
             <div class="table-wrap">
                 <table>
                     <thead>
-                        <tr><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th>Age</th><th>Gender</th><th>Photo</th><th title="Tick when this person's ID badge has been printed">ID printed</th><th>Payment</th><th></th></tr>
+                        <tr><th class="sel-cell" title="Select badges to print. Selected rows move to the top."><input type="checkbox" id="sel-all" class="sel-check" aria-label="Select all shown that are not yet printed"><span>Print</span></th><th>Code</th><th>Name</th><th>Church</th><th>Role</th><th>Team</th><th title="Age · Gender (M/F)">Age · G</th><th>Photo</th><th class="chk-h" title="Tick when this person's ID badge has been printed">ID printed</th><th class="chk-h" title="Tick when this person arrives at the camp">Attended</th><th>Payment</th><th></th></tr>
                     </thead>
                     <tbody id="rows"></tbody>
                 </table>
@@ -260,6 +268,6 @@
 <script src="config.js?v=13"></script>
 <script src="badge.js?v=16"></script>
 <script src="program.js?v=23"></script>
-<script src="admin.js?v=13"></script>
+<script src="admin.js?v=14"></script>
 </body>
 </html>

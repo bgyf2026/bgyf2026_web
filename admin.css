@@ -377,3 +377,15 @@ td .linkbtn.del-btn:disabled { color: var(--muted); cursor: wait; }
 .printed-cell { text-align: center; }
 .printed-check { width: 18px; height: 18px; accent-color: #1f6b43; cursor: pointer; vertical-align: middle; }
 .printed-check:disabled { cursor: wait; opacity: .6; }
+
+/* print selection + attendance */
+th.sel-cell, td.sel-cell { width: 44px; text-align: center; padding-left: 10px; padding-right: 4px; }
+th.sel-cell span { display: block; font-size: .62rem; margin-top: 2px; }
+.sel-check { width: 18px; height: 18px; accent-color: var(--orange, #ee7a22); cursor: pointer; vertical-align: middle; }
+.sel-check:disabled { cursor: not-allowed; opacity: .35; }
+tr.selected td { background: rgba(238, 122, 34, .10); }
+tr.selected td:first-child { box-shadow: inset 4px 0 0 var(--orange, #ee7a22); }
+th.chk-h { text-align: center; }
+.attend-check { accent-color: #1f4e79; }
+td.age-cell { white-space: nowrap; }
+.bulk-sub { display: block; margin: 2px 0 4px; color: rgba(246, 241, 221, .75); }
