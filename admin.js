@@ -219,7 +219,6 @@ function renderTeams() {
     $('teams-note').textContent = `${dels.length} in teams (Youth Delegates and 1st/2nd-year Bible Students) · ${none ? `${none} without a team` : 'everyone has a team'}`
         + (dels.length - none && spread > 1 ? ` · team sizes differ by ${spread}` : '');
     $('assign-new').disabled = !none;
-    $('assign-all').disabled = !dels.length;
     $('teams-visible').checked = !!DATA.teams_visible;
 }
 
@@ -242,10 +241,6 @@ async function teamOp(payload, btn, busyText, doneText) {
 }
 
 $('assign-new').addEventListener('click', () => teamOp({ op: 'assign', mode: 'unassigned' }, $('assign-new'), 'Assigning…', 'Delegates without a team were added to the smallest teams.'));
-$('assign-all').addEventListener('click', () => {
-    if (!confirm('Reshuffle all teams? Every Youth Delegate and 1st/2nd-year Bible Student gets a new team, including anyone you moved by hand.')) return;
-    teamOp({ op: 'assign', mode: 'all' }, $('assign-all'), 'Reshuffling…', 'All teams were reshuffled into equal sizes.');
-});
 $('teams-visible').addEventListener('change', (e) => {
     const on = e.target.checked;
     teamOp({ op: 'teams_visible', visible: on }, null, '', on ? 'Teams are now shown to delegates.' : 'Teams are now hidden from delegates.');

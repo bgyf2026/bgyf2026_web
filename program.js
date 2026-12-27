@@ -159,7 +159,8 @@ const PROGRAM = [
 // ===================================================================
 const COMPETITIONS = [
     'Teaching',
-    'Instrumental',
+    'Instrumental: Guitar',
+    'Instrumental: Keyboard',
     'Singing: Solo',
     'Singing: Duet',
     'Singing: Trio',
