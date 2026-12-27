@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Team standings · Admin · BGYF 2026</title>
+<meta name="theme-color" content="#1c1c1c">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="admin.css?v=16">
+</head>
+<body class="admin">
+
+<!-- ============ LOGIN ============ -->
+<main class="card adm-login" id="login">
+    <div class="content">
+        <p class="org">BGYF 2026 · No Turning Back</p>
+        <h1>Team standings</h1>
+        <p class="hint left">For organizers only. Use the same admin password.</p>
+        <form id="login-form" novalidate>
+            <label class="field">
+                <span>Admin password</span>
+                <input type="password" name="password" id="pw" autocomplete="current-password" required>
+            </label>
+            <div class="alert" id="login-alert" hidden role="alert"></div>
+            <button class="btn" type="submit" id="login-btn">Log in</button>
+        </form>
+    </div>
+</main>
+
+<!-- ============ STANDINGS ============ -->
+<div class="adm" id="dash" hidden>
+    <header class="adm-bar">
+        <div>
+            <p class="org">BGYF 2026 · No Turning Back</p>
+            <h1>Team standings</h1>
+            <p class="adm-updated" id="updated"></p>
+        </div>
+        <div class="adm-actions">
+            <a class="btn ghost small-btn" href="admin.html">&larr; Dashboard</a>
+            <button class="btn ghost small-btn" type="button" id="logout">Log out</button>
+        </div>
+    </header>
+
+    <section class="panel st-chart-panel" id="chart-panel" aria-labelledby="chart-h">
+        <div class="st-chart-head">
+            <h2 id="chart-h">Current standings</h2>
+            <button class="btn small-btn" type="button" id="present">Show full screen</button>
+        </div>
+        <div class="st-chart" id="chart" role="img" aria-label="Bar graph of team scores"></div>
+        <p class="st-present-foot" id="present-foot"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="edit-h">
+        <h2 id="edit-h">Enter scores</h2>
+        <p class="panel-note">Type each team's total points. The graph shows your changes right away; press <b>Save scores</b> so everyone sees them.</p>
+        <form id="score-form" novalidate>
+            <div class="st-inputs" id="inputs"></div>
+            <div class="st-save-row">
+                <button class="btn" type="submit" id="save">Save scores</button>
+                <button class="btn ghost small-btn" type="button" id="undo" hidden>Undo changes</button>
+                <p class="bulk-status" id="status" aria-live="polite"></p>
+            </div>
+        </form>
+    </section>
+</div>
+
+<script src="config.js?v=13"></script>
+<script src="standings.js?v=1"></script>
+</body>
+</html>

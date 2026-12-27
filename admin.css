@@ -389,3 +389,37 @@ th.chk-h { text-align: center; }
 .attend-check { accent-color: #1f4e79; }
 td.age-cell { white-space: nowrap; }
 .bulk-sub { display: block; margin: 2px 0 4px; color: rgba(246, 241, 221, .75); }
+
+/* ---------- team standings page ---------- */
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.st-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.st-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 3vw, 36px); height: 380px; padding: 18px 8px 0; }
+.st-col { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.st-val { text-align: center; font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 6px; }
+.st-track { flex: 1; display: flex; align-items: flex-end; border-bottom: 3px solid var(--asphalt); }
+.st-bar { width: 100%; min-height: 4px; border-radius: 10px 10px 0 0; transition: height .35s ease; }
+.st-bar.lead { box-shadow: 0 0 0 3px var(--asphalt) inset, 0 -6px 18px rgba(238, 122, 34, .45); }
+.st-name { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 8px; }
+.st-chip { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: .95rem; }
+.st-rank { font-weight: 700; color: var(--muted); font-size: .9rem; }
+.st-present-foot { display: none; }
+.st-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+.st-input { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+.st-input .st-chip { min-width: 84px; box-sizing: border-box; text-align: center; }
+.st-input input { width: 100%; min-width: 0; font: inherit; font-size: 1.5rem; font-weight: 800; text-align: right; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.st-input input:focus { outline: 3px solid var(--orange); outline-offset: 1px; border-color: var(--asphalt); }
+.st-unit { color: var(--muted); font-weight: 600; }
+.st-save-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.st-save-row .btn { width: auto; }
+@media (prefers-reduced-motion: reduce) { .st-bar { transition: none; } }
+
+/* full screen (projector) */
+.st-chart-panel.presenting { position: fixed; inset: 0; z-index: 50; border-radius: 0; display: flex; flex-direction: column; padding: 4vh 5vw; background: var(--asphalt); color: var(--cream); }
+.st-chart-panel.presenting h2 { font-size: clamp(1.6rem, 4vw, 3rem); color: var(--cream); }
+.st-chart-panel.presenting .st-chart { flex: 1; height: auto; gap: 4vw; }
+.st-chart-panel.presenting .st-val { font-size: clamp(2rem, 7vw, 5.5rem); color: var(--cream); }
+.st-chart-panel.presenting .st-track { border-bottom-color: var(--cream); }
+.st-chart-panel.presenting .st-bar.lead { box-shadow: 0 0 0 4px var(--cream) inset, 0 -8px 30px rgba(244, 162, 59, .6); }
+.st-chart-panel.presenting .st-chip { font-size: clamp(1rem, 2.4vw, 1.8rem); padding: .3em .9em; }
+.st-chart-panel.presenting .st-rank { color: var(--orange-2); font-size: clamp(1rem, 2.2vw, 1.6rem); }
+.st-chart-panel.presenting .st-present-foot { display: block; margin: 10px 0 0; text-align: right; color: rgba(246, 241, 221, .7); }
