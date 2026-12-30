@@ -472,3 +472,9 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .md-undo { padding: 4px 10px; min-height: 32px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) { .md-log li { grid-template-columns: auto 50px minmax(0, 1fr) auto; } .md-when { grid-column: 3; grid-row: 2; } }
+
+/* ---------- tooltips (tips.js) ---------- */
+.tip-bubble { position: fixed; z-index: 1000; max-width: 240px; padding: 6px 10px; border-radius: 8px; background: var(--asphalt); color: var(--cream); font-size: .8rem; font-weight: 600; line-height: 1.3; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); pointer-events: none; }
+.tip-bubble[hidden] { display: none; }
+.tip-i { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 4px; padding: 0; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; color: var(--muted); font: 700 .75rem/1 Outfit, system-ui, sans-serif; font-style: italic; cursor: pointer; vertical-align: middle; }
+.tip-i:hover, .tip-i:focus-visible { border-color: var(--orange); color: var(--orange); outline: none; }
