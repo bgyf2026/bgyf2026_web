@@ -1084,5 +1084,7 @@ $('comp-save').addEventListener('click', async () => {
 
 // ---------- start ----------
 initProgram();
+// Hide the evaluation link once the form closes (EVAL_CLOSES in program.js).
+if (typeof EVAL_CLOSES !== 'undefined' && new Date() >= new Date(EVAL_CLOSES)) { const cta = document.getElementById('eval-cta'); if (cta) cta.hidden = true; }
 renderMe();
 refreshMe();

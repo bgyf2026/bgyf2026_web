@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation · BGYF 2026 · No Turning Back</title>
+<meta name="description" content="Tell us how BGYF 2026 went. Short and anonymous.">
+<meta name="theme-color" content="#1c1c1c">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="evaluation.css?v=1">
+</head>
+<body>
+<main class="card">
+    <img class="banner" src="assets/banner.jpg" alt="BGYF 2026: No Turning Back" width="1600" height="600">
+    <div class="content">
+        <p class="org">BGYF 2026 · No Turning Back</p>
+        <h1>Camp evaluation</h1>
+        <p class="hint left">Thank you for joining us! This takes about 2 minutes. It's <b>anonymous</b>: we don't ask for your name. Open until <b>January 4, 2027</b>.</p>
+
+        <div class="ev-closed" id="closed" hidden>
+            <h2>The evaluation is closed</h2>
+            <p>It closed on January 4, 2027. Thank you to everyone who answered!</p>
+        </div>
+
+        <div class="ev-done" id="done" hidden>
+            <h2>Thank you!</h2>
+            <p>Your answers were sent. They help us plan the next camp.</p>
+            <a class="btn" href="./">Back to the camp website</a>
+        </div>
+
+        <form id="ev-form" novalidate>
+            <p class="ev-scale" aria-hidden="true"><span>1 = poor</span><span>5 = excellent</span></p>
+            <div id="ratings"></div>
+
+            <fieldset class="ev-q">
+                <legend>Would you join BGYF camp again?</legend>
+                <div class="ev-again">
+                    <label><input type="radio" name="again" value="Yes"><span>Yes</span></label>
+                    <label><input type="radio" name="again" value="Maybe"><span>Maybe</span></label>
+                    <label><input type="radio" name="again" value="No"><span>No</span></label>
+                </div>
+            </fieldset>
+
+            <div id="texts"></div>
+
+            <label class="field">
+                <span>You are a… <small>(optional)</small></span>
+                <select name="role" id="ev-role">
+                    <option value="">Prefer not to say</option>
+                    <option>Youth Delegate</option>
+                    <option>Bible Student 1st/2nd Year</option>
+                    <option>Bible Student 3rd/4th Year</option>
+                    <option>Pastor</option>
+                    <option>BGYF Officer</option>
+                    <option>Worker</option>
+                    <option>Church Member/Volunteer</option>
+                </select>
+            </label>
+
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+            <div class="alert" id="ev-alert" hidden role="alert"></div>
+            <button class="btn" type="submit" id="ev-submit">Send evaluation</button>
+        </form>
+    </div>
+</main>
+<script src="config.js?v=13"></script>
+<script src="program.js?v=30"></script>
+<script src="evaluation.js?v=1"></script>
+</body>
+</html>

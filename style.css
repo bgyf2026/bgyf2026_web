@@ -702,3 +702,10 @@ footer { max-width: 760px; margin: 18px auto 0; text-align: center; color: rgba(
 
 /* ---------- Program tab ---------- */
 #tab-prog .prog-title { margin-top: 0; }
+
+/* evaluation link on the main page */
+.eval-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--asphalt); color: var(--cream); text-decoration: none; border-left: 5px solid var(--orange); line-height: 1.35; }
+.eval-cta[hidden] { display: none; }
+.eval-cta b { color: var(--orange-2); }
+.eval-go { flex: none; background: var(--orange); color: var(--asphalt); font-weight: 800; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+.eval-cta:hover .eval-go, .eval-cta:focus-visible .eval-go { background: var(--orange-2); }

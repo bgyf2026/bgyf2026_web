@@ -106,6 +106,92 @@ function buildInputs() {
     });
 }
 
+// ---------- merit / demerit ----------
+['merit', 'demerit'].forEach((cls) => {
+    const f = $('f-' + cls);
+    const fs = f.querySelector('.md-teams');
+    TEAMS.forEach((t, i) => {
+        const lab = el('label', 'md-team');
+        const inp = el('input');
+        inp.type = 'radio';
+        inp.name = 'team';
+        inp.value = t.name;
+        const chip = el('span', 'st-chip', t.name);
+        chip.style.setProperty('--bg', t.bg);
+        chip.style.setProperty('--fg', t.fg);
+        lab.append(inp, chip);
+        fs.append(lab);
+    });
+    f.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const status = f.querySelector('.bulk-status');
+        const team = (f.querySelector('input[name=team]:checked') || {}).value;
+        const points = Number(f.points.value);
+        if (!team) { status.textContent = 'Choose a team.'; return; }
+        if (!(points >= 1) || Math.round(points) !== points) { status.textContent = 'Enter whole points, 1 or more.'; f.points.focus(); return; }
+        if (isDirty()) { status.textContent = 'You typed totals below that are not saved. Save or undo them first.'; return; }
+        const btn = f.querySelector('.md-btn');
+        btn.disabled = true;
+        try {
+            const out = await api({ op: 'standings_adjust', team, points, type: cls === 'merit' ? 'Merit' : 'Demerit', reason: f.reason.value });
+            if (!out.ok) throw new Error(out.error || 'failed');
+            applySaved(out.standings);
+            status.textContent = `${team}: ${cls === 'merit' ? '+' : '−'}${points} saved.`;
+            f.points.value = '';
+            f.reason.value = '';
+        } catch (err) {
+            status.textContent = err.message && err.message !== 'failed' ? err.message : 'Could not save. Check your internet connection and try again.';
+        } finally {
+            btn.disabled = false;
+        }
+    });
+});
+
+function applySaved(st) {
+    saved = st;
+    draft = Object.assign({}, saved.scores);
+    buildInputs();
+    render();
+}
+
+function renderLog() {
+    const list = $('md-log');
+    list.replaceChildren();
+    const log = ((saved && saved.log) || []).slice().reverse().slice(0, 40);
+    if (!log.length) { list.append(el('li', 'muted', 'No merits or demerits yet.')); return; }
+    log.forEach((e) => {
+        const t = TEAMS.find((x) => x.name === e.team) || TEAMS[0];
+        const li = el('li', e.undone ? 'undone' : '');
+        const chip = el('span', 'st-chip', e.team);
+        chip.style.background = t.bg;
+        chip.style.color = t.fg;
+        const pts = el('b', e.points >= 0 ? 'md-plus' : 'md-minus', (e.points >= 0 ? '+' : '−') + Math.abs(e.points));
+        const why = el('span', 'md-reason', e.reason || (e.points >= 0 ? 'Merit' : 'Demerit'));
+        const when = el('span', 'md-when', fmtWhen(e.at) + (e.undone ? ' · undone' : ''));
+        li.append(chip, pts, why, when);
+        if (!e.undone) {
+            const u = el('button', 'btn ghost small-btn md-undo', 'Undo');
+            u.type = 'button';
+            u.setAttribute('aria-label', `Undo ${e.team} ${e.points} points`);
+            u.addEventListener('click', async () => {
+                if (!confirm(`Undo ${e.points >= 0 ? '+' : '−'}${Math.abs(e.points)} for ${e.team}?`)) return;
+                if (isDirty()) { alert('You typed totals that are not saved. Save or undo them first.'); return; }
+                u.disabled = true;
+                try {
+                    const out = await api({ op: 'standings_undo', id: e.id });
+                    if (!out.ok) throw new Error(out.error || 'failed');
+                    applySaved(out.standings);
+                } catch (err) {
+                    alert(err.message && err.message !== 'failed' ? err.message : 'Could not undo. Check your internet connection.');
+                    u.disabled = false;
+                }
+            });
+            li.append(u);
+        }
+        list.append(li);
+    });
+}
+
 // ---------- bar graph ----------
 function render() {
     const scores = TEAMS.map((t) => ({ ...t, v: draft[t.name] || 0 }));
@@ -139,6 +225,7 @@ function render() {
     const when = saved && saved.updated_at ? `Last saved ${fmtWhen(saved.updated_at)}` : 'Not saved yet';
     $('updated').textContent = dirty ? `${when} · You have changes that are not saved yet` : when;
     $('present-foot').textContent = saved && saved.updated_at ? `As of ${fmtWhen(saved.updated_at)}` : '';
+    renderLog();
 }
 
 $('undo').addEventListener('click', () => {
@@ -146,6 +233,7 @@ $('undo').addEventListener('click', () => {
     buildInputs();
     render();
     $('status').textContent = 'Changes undone.';
+    document.querySelectorAll('.md-form .bulk-status').forEach((p) => { p.textContent = ''; });
 });
 
 $('score-form').addEventListener('submit', async (ev) => {
@@ -158,6 +246,7 @@ $('score-form').addEventListener('submit', async (ev) => {
         if (!out.ok) throw new Error(out.error || 'failed');
         saved = out.standings;
         draft = Object.assign({}, saved.scores);
+        buildInputs();
         $('status').textContent = `Scores saved (${fmtWhen(saved.updated_at)}).`;
     } catch (err) {
         $('status').textContent = err.message && err.message !== 'failed' ? err.message : 'Could not save. Check your internet connection and try again.';

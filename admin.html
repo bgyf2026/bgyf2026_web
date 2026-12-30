@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="admin.css?v=16">
+<link rel="stylesheet" href="admin.css?v=18">
 </head>
 <body class="admin">
 
@@ -54,6 +54,7 @@
         <a href="#sec-doubles">Doubles <span class="nav-count" id="nav-dup"></span></a>
         <a href="#sec-teams">Teams</a>
         <a href="#sec-competitions">Competitions</a>
+        <a href="#sec-eval">Evaluation <span class="nav-count muted" id="nav-eval"></span></a>
         <a href="#sec-stats">Statistics</a>
     </nav>
 
@@ -215,6 +216,28 @@
         </article>
     </section>
 
+    <!-- 5b. EVALUATION RESULTS (from evaluation.html) -->
+    <section class="adm-section" id="sec-eval" aria-labelledby="sec-eval-h">
+        <h2 class="sec-title" id="sec-eval-h">Evaluation</h2>
+        <section class="panel" aria-labelledby="eval-h">
+            <div class="list-head">
+                <h2 id="eval-h">Camp and website evaluation</h2>
+                <p class="panel-note" id="eval-note"></p>
+            </div>
+            <p class="panel-note">Anonymous answers from <a href="evaluation.html" target="_blank" rel="noopener">evaluation.html</a> (open until Jan 4, 2027). Average score out of 5; the number in brackets is how many people rated it.</p>
+            <div class="eval-grid">
+                <div id="eval-ratings"></div>
+                <div id="eval-again"></div>
+            </div>
+            <div class="eval-comments">
+                <label class="eval-pick">Show comments:
+                    <select id="eval-text"></select>
+                </label>
+                <ul id="eval-list"></ul>
+            </div>
+        </section>
+    </section>
+
     <!-- 6. STATISTICS: reference breakdowns -->
     <section class="adm-section" id="sec-stats" aria-labelledby="sec-stats-h">
         <h2 class="sec-title" id="sec-stats-h">Statistics</h2>
@@ -267,7 +290,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="config.js?v=13"></script>
 <script src="badge.js?v=16"></script>
-<script src="program.js?v=24"></script>
-<script src="admin.js?v=15"></script>
+<script src="program.js?v=30"></script>
+<script src="admin.js?v=16"></script>
 </body>
 </html>

@@ -91,19 +91,18 @@ const PROGRAM = [
             { time: '6:30 AM', title: 'Personal Preparation and Breakfast' },
             { time: '7:30 AM', title: 'Praise and Worship', by: 'Mampirao Grace Gospel Church of Christ' },
             {
-                time: '8:00 AM', title: 'Lecture: Being Part of the Body of Christ',
-                details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Arnulfo Vasquez', 'Ages 16–18: Ptr. Rey Bitadora', 'Ages 19 and up: Ptr. Josue Taduran'] }],
+                time: '8:00 AM', title: 'Lecture: Salvation',
+                details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Ian Rosales', 'Ages 16–18: Ptr. Anthony Cal', 'Ages 19 and up: Ptr. Levi Seva'] }],
             },
             { time: '9:00 AM', title: 'Snacks' },
             {
-                time: '9:30 AM', title: 'Lecture: Salvation',
-                details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Ian Rosales', 'Ages 16–18: Ptr. Kenneth Rosero', 'Ages 19 and up: Ptr. Levi Seva'] }],
+                time: '9:30 AM', title: 'Lecture: Being Part of the Body of Christ',
+                details: [{ label: 'Lecturers', items: ['Ages 13–15: Ptr. Arnulfo Vasquez', 'Ages 16–18: Ptr. Rey Bitadora', 'Ages 19 and up: Ptr. Josue Taduran'] }],
             },
-            { time: '10:30 AM', title: 'Bible Games & Team Games' },
-            { time: '11:30 AM', title: 'Lunch and Siesta' },
-            { time: '1:00 PM', title: 'Praise and Worship', by: 'Garchitorena Grace Gospel Church of Christ' },
-            { time: '1:15 PM', title: 'Preaching, Song Composition, & Music Video Competition' },
-            { time: '3:00 PM', title: 'Sports and Recollection Booth' },
+            { time: '10:30 AM', title: 'Team Games (Monopoly)' },
+            { time: '11:30 AM', title: 'Lunch; Duet, Song Composition and Music Video Competition' },
+            { time: '1:00 PM', title: 'Preaching, Trio and Drama Competition' },
+            { time: '3:00 PM', title: 'Sports' },
             { time: '5:00 PM', title: 'Personal Preparation' },
             { time: '6:00 PM', title: 'Dinner' },
             { time: '6:45 PM', title: 'Praise and Worship', by: 'Bicol Grace Gospel Fellowship' },
@@ -114,8 +113,7 @@ const PROGRAM = [
                     'Adiangao Grace Gospel Church of Christ', 'Ptr. Josue Taduran', 'Blessed Assurance'),
             },
             { time: '8:00 PM', title: 'Bible Quiz, Memory Verse and Choir' },
-            { time: '9:00 PM', title: 'Drama' },
-            { time: '10:00 PM', title: 'Recommitment Night', highlight: true },
+            { time: '9:30 PM', title: 'Recommitment Night', highlight: true },
             { time: '11:00 PM', title: 'Sit Beside and Fellowship' },
             { time: '12:00 AM', title: 'Lights Off' },
         ],
@@ -168,4 +166,25 @@ const COMPETITIONS = [
     'Song Composition',
     'Bible Quiz',
     'Memory Verse',
+];
+
+// ---------- evaluation form (evaluation.html; results on admin.html) ----------
+// Keys must match EVAL_RATINGS / EVAL_TEXTS in Code.gs.
+const EVAL_CLOSES = '2027-01-05T00:00:00+08:00';   // open until the end of Jan 4, 2027 (Manila time)
+const EVAL_RATINGS = [
+    { group: 'The camp', key: 'overall', label: 'The camp overall', required: true },
+    { group: 'The camp', key: 'lectures', label: 'Lectures and special lecture' },
+    { group: 'The camp', key: 'worship', label: 'Vespers, praise and worship' },
+    { group: 'The camp', key: 'games', label: 'Games, sports and competitions' },
+    { group: 'The camp', key: 'food', label: 'Food' },
+    { group: 'The camp', key: 'venue', label: 'Venue and sleeping area' },
+    { group: 'The camp', key: 'schedule', label: 'Schedule and organization' },
+    { group: 'The website', key: 'sys_register', label: 'Registering online was easy' },
+    { group: 'The website', key: 'sys_payment', label: 'Paying the fee was clear' },
+    { group: 'The website', key: 'sys_site', label: 'The website overall (pass card, ID photo, program)' },
+];
+const EVAL_TEXTS = [
+    { key: 'liked', label: 'What did you like most about the camp?' },
+    { key: 'improve', label: 'What should we improve next time?' },
+    { key: 'site_comments', label: 'Any comments about the website?' },
 ];

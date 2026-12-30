@@ -1,0 +1,20 @@
+/* Evaluation page (uses style.css for the card, fields and buttons) */
+.ev-group { margin: 22px 0 6px; font-size: 1.15rem; border-bottom: 2px solid var(--orange); padding-bottom: 4px; }
+.ev-scale { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin: 8px 0 -4px; }
+.ev-q { border: 0; padding: 0; margin: 12px 0; min-width: 0; }
+.ev-q legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
+.ev-q .req { color: #b3261e; }
+.ev-stars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ev-stars label, .ev-again label { position: relative; cursor: pointer; }
+.ev-stars input, .ev-again input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ev-stars span, .ev-again span { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-weight: 800; font-size: 1.05rem; transition: background .15s, border-color .15s; }
+.ev-stars input:checked + span, .ev-again input:checked + span { background: var(--asphalt); color: var(--cream); border-color: var(--asphalt); }
+.ev-stars input:focus-visible + span, .ev-again input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.ev-again { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+#texts { margin-top: 18px; }
+#texts textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; resize: vertical; }
+.ev-done, .ev-closed { text-align: center; padding: 24px 8px; }
+.ev-done h2, .ev-closed h2 { margin: 0 0 8px; }
+.ev-done .btn { margin-top: 12px; display: inline-flex; width: auto; text-decoration: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+@media (prefers-reduced-motion: reduce) { .ev-stars span, .ev-again span { transition: none; } }

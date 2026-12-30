@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="admin.css?v=16">
+<link rel="stylesheet" href="admin.css?v=18">
 </head>
 <body class="admin">
 
@@ -55,9 +55,38 @@
         <p class="st-present-foot" id="present-foot"></p>
     </section>
 
+    <section class="panel" aria-labelledby="md-h">
+        <h2 id="md-h">Merit and demerit</h2>
+        <p class="panel-note">Add or take away points from one team. The score changes right away for everyone, and each entry is listed below so you can undo a mistake.</p>
+        <div class="md-grid">
+            <form class="md-form merit" id="f-merit" novalidate>
+                <h3>Merit <span aria-hidden="true">(+)</span></h3>
+                <fieldset class="md-teams"><legend class="sr-only">Team</legend></fieldset>
+                <div class="md-row">
+                    <label class="md-pts"><span>Points</span><input type="number" inputmode="numeric" min="1" step="1" name="points" required placeholder="10"></label>
+                    <label class="md-why"><span>Reason <small>(optional)</small></span><input type="text" name="reason" maxlength="200" placeholder="e.g. First in yell competition"></label>
+                </div>
+                <button class="btn md-btn" type="submit">Add points</button>
+                <p class="bulk-status" aria-live="polite"></p>
+            </form>
+            <form class="md-form demerit" id="f-demerit" novalidate>
+                <h3>Demerit <span aria-hidden="true">(−)</span></h3>
+                <fieldset class="md-teams"><legend class="sr-only">Team</legend></fieldset>
+                <div class="md-row">
+                    <label class="md-pts"><span>Points</span><input type="number" inputmode="numeric" min="1" step="1" name="points" required placeholder="10"></label>
+                    <label class="md-why"><span>Reason <small>(optional)</small></span><input type="text" name="reason" maxlength="200" placeholder="e.g. Late for vesper"></label>
+                </div>
+                <button class="btn md-btn" type="submit">Deduct points</button>
+                <p class="bulk-status" aria-live="polite"></p>
+            </form>
+        </div>
+        <h3 class="md-log-h">Recent entries</h3>
+        <ul class="md-log" id="md-log"></ul>
+    </section>
+
     <section class="panel" aria-labelledby="edit-h">
-        <h2 id="edit-h">Enter scores</h2>
-        <p class="panel-note">Type each team's total points. The graph shows your changes right away; press <b>Save scores</b> so everyone sees them.</p>
+        <h2 id="edit-h">Set totals by hand</h2>
+        <p class="panel-note">Use this only to correct or reset a total. Type each team's total points. The graph shows your changes right away; press <b>Save scores</b> so everyone sees them.</p>
         <form id="score-form" novalidate>
             <div class="st-inputs" id="inputs"></div>
             <div class="st-save-row">
@@ -70,6 +99,6 @@
 </div>
 
 <script src="config.js?v=13"></script>
-<script src="standings.js?v=1"></script>
+<script src="standings.js?v=2"></script>
 </body>
 </html>

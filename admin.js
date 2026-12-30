@@ -193,6 +193,7 @@ function render() {
     $('nav-pay').textContent = waitingPayments().length || '';
     $('nav-reg').textContent = R.length || '';
     renderDoubles(R);
+    renderEval();
     updatePrintedCount();
     renderDays(R);
     renderTeams();
@@ -717,6 +718,62 @@ $('sel-printed').addEventListener('click', async () => {
         b.disabled = false;
     }
 });
+
+// ---------- evaluation results ----------
+function renderEval() {
+    const E = (DATA && DATA.evaluations) || [];
+    $('nav-eval').textContent = E.length || '';
+    $('eval-note').textContent = E.length ? `${E.length} answer${E.length === 1 ? '' : 's'}` : 'No answers yet.';
+    const box = $('eval-ratings');
+    box.replaceChildren();
+    let group = '';
+    EVAL_RATINGS.forEach((q) => {
+        if (q.group !== group) { group = q.group; box.append(el('h3', 'eval-h3', group)); }
+        const vals = E.map((e) => e.ratings[q.key]).filter((v) => v >= 1);
+        const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+        const row = el('div', 'eval-row');
+        const bar = el('div', 'eval-bar');
+        const fill = el('div', 'eval-fill');
+        fill.style.width = (avg / 5 * 100) + '%';
+        bar.append(fill);
+        row.append(el('span', 'eval-label', q.label), bar, el('b', 'eval-avg', vals.length ? avg.toFixed(1) : '–'), el('span', 'eval-n', `(${vals.length})`));
+        row.title = [5, 4, 3, 2, 1].map((n) => `${n}: ${vals.filter((v) => v === n).length}`).join('   ');
+        box.append(row);
+    });
+    const ag = $('eval-again');
+    ag.replaceChildren(el('h3', 'eval-h3', 'Would join again'));
+    const answered = E.filter((e) => e.again);
+    ['Yes', 'Maybe', 'No'].forEach((k) => {
+        const n = answered.filter((e) => e.again === k).length;
+        const row = el('div', 'eval-row');
+        const bar = el('div', 'eval-bar');
+        const fill = el('div', 'eval-fill ' + k.toLowerCase());
+        fill.style.width = (answered.length ? n / answered.length * 100 : 0) + '%';
+        bar.append(fill);
+        row.append(el('span', 'eval-label', k), bar, el('b', 'eval-avg', String(n)), el('span', 'eval-n', answered.length ? `${Math.round(n / answered.length * 100)}%` : ''));
+        ag.append(row);
+    });
+    const sel = $('eval-text');
+    if (!sel.options.length) {
+        EVAL_TEXTS.forEach((q) => sel.append(new Option(q.label, q.key)));
+        sel.addEventListener('change', renderEvalComments);
+    }
+    renderEvalComments();
+}
+function renderEvalComments() {
+    const key = $('eval-text').value;
+    const list = $('eval-list');
+    list.replaceChildren();
+    const items = ((DATA && DATA.evaluations) || []).filter((e) => e.texts[key]).reverse();
+    if (!items.length) { list.append(el('li', 'muted', 'No comments yet.')); return; }
+    items.forEach((e) => {
+        const li = el('li');
+        li.append(el('p', '', e.texts[key]));
+        const d = new Date(e.at);
+        li.append(el('span', 'eval-meta', [e.role || 'Role not given', isNaN(d) ? '' : d.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' }), e.ratings.overall ? `overall ${e.ratings.overall}/5` : ''].filter(Boolean).join(' · ')));
+        list.append(li);
+    });
+}
 
 // ---------- possible double registrations ----------
 // Registration already blocks the exact same name + church, so this looks for near misses.
